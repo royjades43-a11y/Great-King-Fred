@@ -4,10 +4,11 @@ import type { SceneProps } from "../types";
 import { outFade, prog } from "./anim";
 import { NewsCard, type News } from "./NewsCard";
 
-type P = { title: string; source: string; highlight: string; data: [string, number][]; news?: News };
+type P = {
+  cues?: { news: string; nth?: number }; title: string; source: string; highlight: string; data: [string, number][]; news?: News };
 
 /** Single-series bar chart: bars grow season by season, record bar highlighted, running total. */
-export const GoalsChart: React.FC<SceneProps<P>> = ({ props, durationInFrames, vertical }) => {
+export const GoalsChart: React.FC<SceneProps<P>> = ({ props, durationInFrames, vertical, cue }) => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const d = props.data;
@@ -25,7 +26,7 @@ export const GoalsChart: React.FC<SceneProps<P>> = ({ props, durationInFrames, v
     const hi = season === props.highlight;
     return { season, goals, x, h, hi, p, i };
   });
-  const newsAt = durationInFrames * 0.62;
+  const newsAt = props.cues ? cue(props.cues.news, 0.62, props.cues.nth ?? 1) : durationInFrames * 0.62;
   const chartDim = props.news ? 1 - 0.6 * prog(f, newsAt, 12) : 1;
 
   return (
