@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearCheck — Similarity &amp; AI Report Checks for Your Paper</title>
+<meta name="description" content="Get a similarity and AI-writing report on your research paper before you submit. Book in under a minute.">
+<style>
+  :root {
+    --ink: #14213d;
+    --muted: #5b6475;
+    --line: #e3e7ee;
+    --bg: #f7f8fb;
+    --card: #ffffff;
+    --accent: #1f6feb;
+    --accent-dark: #1857bd;
+    --ok: #1a7f37;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--ink); }
+  .logo span { color: var(--accent); }
+  nav a { margin-left: 22px; text-decoration: none; color: var(--muted); font-weight: 500; }
+  nav a:hover { color: var(--ink); }
+  nav .btn { color: #fff; }
+  @media (max-width: 640px) { nav a:not(.btn) { display: none; } }
+
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+    padding: 10px 20px; border-radius: 10px; font-weight: 600; border: 0; cursor: pointer; font-size: 1rem;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn.big { padding: 14px 28px; font-size: 1.05rem; }
+
+  /* Hero */
+  .hero { padding: 72px 0 56px; text-align: center; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 16px; }
+  .hero p { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+  .badges { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 28px; color: var(--muted); font-size: .95rem; }
+  .badges span::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+
+  section { padding: 56px 0; }
+  h2 { font-size: 1.8rem; margin: 0 0 8px; text-align: center; }
+  .sub { text-align: center; color: var(--muted); margin: 0 0 36px; }
+
+  /* Steps */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 760px) { .grid3 { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .num { width: 36px; height: 36px; border-radius: 50%; background: #e8f0fe; color: var(--accent); display: grid; place-items: center; font-weight: 700; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .card p { margin: 0; color: var(--muted); }
+
+  /* Pricing */
+  .price { font-size: 2rem; font-weight: 800; margin: 8px 0; }
+  .price small { font-size: .9rem; font-weight: 500; color: var(--muted); }
+  .card ul { padding-left: 18px; color: var(--muted); margin: 12px 0 0; }
+  .card.featured { border: 2px solid var(--accent); position: relative; }
+  .tag { position: absolute; top: -12px; left: 24px; background: var(--accent); color: #fff; font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+
+  /* Form */
+  .form-card { max-width: 640px; margin: 0 auto; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  label { display: block; font-weight: 600; font-size: .95rem; margin: 16px 0 6px; }
+  label .opt { font-weight: 400; color: var(--muted); }
+  input, select, textarea {
+    width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px;
+    font: inherit; background: #fff; color: var(--ink);
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #b6d0fb; border-color: var(--accent); }
+  textarea { min-height: 90px; resize: vertical; }
+  .hint { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+  .form-card .btn { width: 100%; margin-top: 24px; }
+  .success { display: none; text-align: center; padding: 20px 0; }
+  .success h3 { color: var(--ok); font-size: 1.4rem; margin: 0 0 8px; }
+
+  /* FAQ */
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; max-width: 760px; margin-left: auto; margin-right: auto; }
+  summary { font-weight: 600; cursor: pointer; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .85rem; text-align: center; background: var(--card); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo">Clear<span>Check</span></a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#order" class="btn">Book a check</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Check your paper before you submit it</h1>
+    <p>Get a full similarity report and AI-writing report on your research paper, essay or thesis. Book in under a minute. We'll email you to get started.</p>
+    <a href="#order" class="btn big">Book a check</a>
+    <div class="badges">
+      <span>Fast turnaround</span>
+      <span>Not stored in any repository</span>
+      <span>Private and confidential</span>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Three steps.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="num">1</div>
+        <h3>Book your check</h3>
+        <p>Fill in the short form with your email and the report you need. You can attach your paper now or send it later.</p>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3>We email you</h3>
+        <p>We reach out by email to confirm your order, collect your document and arrange payment.</p>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3>Get your report</h3>
+        <p>You receive the full PDF report showing your similarity score, matched sources and AI-writing score.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="sub">Per document, up to 15,000 words.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>Similarity report</h3>
+        <div class="price">$5 <small>/ document</small></div>
+        <ul>
+          <li>Overall similarity percentage</li>
+          <li>Highlighted matched sources</li>
+          <li>Full downloadable PDF</li>
+        </ul>
+      </div>
+      <div class="card featured">
+        <span class="tag">Most popular</span>
+        <h3>Similarity + AI report</h3>
+        <div class="price">$8 <small>/ document</small></div>
+        <ul>
+          <li>Everything in the similarity report</li>
+          <li>AI-writing detection score</li>
+          <li>Both reports as PDFs</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>AI report only</h3>
+        <div class="price">$5 <small>/ document</small></div>
+        <ul>
+          <li>AI-writing detection score</li>
+          <li>Highlighted flagged passages</li>
+          <li>Full downloadable PDF</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <h2>Book your check</h2>
+    <p class="sub">Leave your email and we'll contact you shortly.</p>
+
+    <div class="card form-card">
+      <form id="orderForm" method="POST" enctype="multipart/form-data">
+        <!-- Settings for FormSubmit (the free service that emails each order to you) -->
+        <input type="hidden" name="_subject" value="New ClearCheck order">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="">
+        <input type="hidden" name="_replyto" value="">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="row">
+          <div>
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" required placeholder="Jane Doe">
+          </div>
+          <div>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com">
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="service">Report needed</label>
+            <select id="service" name="service" required>
+              <option value="Similarity + AI report ($8)">Similarity + AI report ($8)</option>
+              <option value="Similarity report only ($5)">Similarity report only ($5)</option>
+              <option value="AI report only ($5)">AI report only ($5)</option>
+            </select>
+          </div>
+          <div>
+            <label for="docs">Number of documents</label>
+            <input id="docs" name="documents" type="number" min="1" value="1" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="deadline">When do you need it? <span class="opt">(optional)</span></label>
+            <select id="deadline" name="deadline">
+              <option>As soon as possible</option>
+              <option>Within 6 hours</option>
+              <option>Within 24 hours</option>
+              <option>No rush</option>
+            </select>
+          </div>
+          <div>
+            <label for="phone">WhatsApp / phone <span class="opt">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" placeholder="+1 555 123 4567">
+          </div>
+        </div>
+
+        <label for="file">Upload your paper <span class="opt">(optional)</span></label>
+        <input id="file" name="attachment" type="file" accept=".doc,.docx,.pdf,.txt,.rtf,.odt">
+        <div class="hint">Word, PDF or text, up to 5 MB. Or skip this and send it by email when we contact you.</div>
+
+        <label for="notes">Anything else? <span class="opt">(optional)</span></label>
+        <textarea id="notes" name="notes" placeholder="E.g. exclude bibliography, exclude quotes…"></textarea>
+
+        <button class="btn big" type="submit" id="submitBtn">Book my check</button>
+      </form>
+
+      <div class="success" id="success">
+        <h3>Order received ✓</h3>
+        <p>Thanks! We'll email you at <strong id="successEmail"></strong> shortly to confirm your order.<br>Check your spam folder if you don't see it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <p class="sub">&nbsp;</p>
+    <details>
+      <summary>Will my paper be saved or show up as plagiarism later?</summary>
+      <p>No. Papers are checked with the "no repository" setting, so your document is not stored and won't match against itself when you submit it officially.</p>
+    </details>
+    <details>
+      <summary>How fast will I get my report?</summary>
+      <p>Usually within a few hours of payment. If you're on a tight deadline, choose "As soon as possible" in the form.</p>
+    </details>
+    <details>
+      <summary>How do I pay?</summary>
+      <p>We'll send payment options when we email you to confirm the order.</p>
+    </details>
+    <details>
+      <summary>Do I have to upload my paper here?</summary>
+      <p>No. Just leave your email and we'll contact you. You can send the document then.</p>
+    </details>
+    <details>
+      <summary>Is my document kept private?</summary>
+      <p>Yes. Your paper is used only to run your report and is deleted after delivery.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © <span id="year"></span> ClearCheck. Independent service. Not affiliated with or endorsed by Turnitin, LLC.
+  </div>
+</footer>
+
+<script>
+  // ============================================================
+  // SETUP: put the email address where you want orders delivered.
+  // Orders go through FormSubmit (https://formsubmit.co), which is free
+  // and needs no account. The first time someone submits, FormSubmit
+  // sends you an activation email. Click the link in it once and every
+  // order after that arrives in your inbox, including uploaded files.
+  // ============================================================
+  const ORDER_EMAIL = "YOUR_EMAIL_HERE@example.com";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const form = document.getElementById("orderForm");
+  const btn = document.getElementById("submitBtn");
+
+  // Orders are posted straight to FormSubmit (a normal form post, so file uploads work).
+  form.action = "https://formsubmit.co/" + ORDER_EMAIL;
+
+  form.addEventListener("submit", (e) => {
+    const file = form.attachment.files[0];
+    if (file && file.size > 5 * 1024 * 1024) {
+      e.preventDefault();
+      alert("That file is over 5 MB. Please leave it out and send it by email when we contact you.");
+      return;
+    }
+    // After sending, FormSubmit brings the client back here to see the confirmation.
+    const back = window.location.href.split("#")[0].split("?")[0] +
+      "?sent=" + encodeURIComponent(form.email.value.trim()) + "#order";
+    form.querySelector('input[name="_next"]').value = back;
+    form.querySelector('input[name="_replyto"]').value = form.email.value.trim();
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+  });
+
+  // Show the confirmation when the client comes back after booking.
+  const sent = new URLSearchParams(window.location.search).get("sent");
+  if (sent) {
+    form.style.display = "none";
+    document.getElementById("successEmail").textContent = sent;
+    document.getElementById("success").style.display = "block";
+  }
+</script>
+</body>
+</html>
