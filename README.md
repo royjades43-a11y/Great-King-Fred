@@ -13,3 +13,13 @@ Repo → Settings → Pages → Deploy from branch → pick the branch and `/ (r
 ## Customize
 - Business name: search for `PaperScan Hub`.
 - Prices: the Pricing section and the `<option>`s in the form.
+
+## Running the business: tracking value packs
+With packs, you'll need to keep track of how many checks each client has left.
+A simple note or spreadsheet with the email and checks remaining is enough to start with.
+
+| Client email | Pack | Bought on | Expires (6 months) | Checks total | Checks used | Checks left |
+|---|---|---|---|---|---|---|
+
+- Each time a client uses a check, add 1 to "Checks used".
+- Keep this tracker **private** (Google Sheets, Excel or your notes app). Never save client emails in this repo, because the repo is public.
