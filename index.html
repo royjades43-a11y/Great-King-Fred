@@ -72,6 +72,18 @@
   .card.featured { border: 2px solid var(--accent); position: relative; }
   .tag { position: absolute; top: -12px; left: 24px; background: var(--accent); color: #fff; font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
 
+  .group-title { font-size: 1.15rem; margin: 36px 0 16px; }
+  .group-title:first-of-type { margin-top: 0; }
+  .group-title span { font-weight: 400; color: var(--muted); font-size: .95rem; margin-left: 8px; }
+  .price s { color: var(--muted); font-weight: 500; font-size: 1.1rem; margin-right: 4px; }
+  .save { color: var(--ok); font-weight: 600; font-size: .9rem; }
+  .card.best { border-color: var(--ok); }
+  .card.best .tag { background: var(--ok); }
+  .fine { text-align: center; color: var(--muted); font-size: .85rem; margin: 20px 0 0; }
+  .upsell { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: #eaf6ec; border: 1px solid #b7e1c0; font-size: .92rem; align-items: center; gap: 12px; justify-content: space-between; }
+  .upsell.show { display: flex; }
+  .upsell-btn { background: var(--ok); color: #fff; border: 0; border-radius: 8px; padding: 7px 14px; font-weight: 600; cursor: pointer; white-space: nowrap; font: inherit; font-size: .9rem; }
+
   /* Form */
   .form-card { max-width: 640px; margin: 0 auto; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -151,11 +163,13 @@
 <section id="pricing" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
   <div class="wrap">
     <h2>Pricing</h2>
-    <p class="sub">Per document, up to 15,000 words.</p>
+    <p class="sub">Per paper, up to 15,000 words.</p>
+
+    <h3 class="group-title">Single checks</h3>
     <div class="grid3">
       <div class="card">
         <h3>Similarity report</h3>
-        <div class="price">$4.99 <small>/ document</small></div>
+        <div class="price">$4.99 <small>/ check</small></div>
         <ul>
           <li>Overall similarity percentage</li>
           <li>Highlighted matched sources</li>
@@ -164,17 +178,18 @@
       </div>
       <div class="card featured">
         <span class="tag">Most popular</span>
-        <h3>Similarity + AI report</h3>
-        <div class="price">$7.99 <small>/ document</small></div>
+        <h3>Combo: Similarity + AI</h3>
+        <div class="price">$7.99 <small>/ check</small></div>
+        <div class="save">Save $1.99 vs. buying separately</div>
         <ul>
-          <li>Everything in the similarity report</li>
-          <li>AI-writing detection score</li>
+          <li>Similarity report</li>
+          <li>AI-writing report</li>
           <li>Both reports as PDFs</li>
         </ul>
       </div>
       <div class="card">
         <h3>AI report only</h3>
-        <div class="price">$4.99 <small>/ document</small></div>
+        <div class="price">$4.99 <small>/ check</small></div>
         <ul>
           <li>AI-writing detection score</li>
           <li>Highlighted flagged passages</li>
@@ -182,6 +197,42 @@
         </ul>
       </div>
     </div>
+
+    <h3 class="group-title">Value packs <span>Check your draft, fix it, then check again</span></h3>
+    <div class="grid3">
+      <div class="card">
+        <h3>Double Check</h3>
+        <div class="price"><s>$9.98</s> $8.49</div>
+        <div class="save">Save $1.49</div>
+        <ul>
+          <li>2 checks of one report type</li>
+          <li>Similarity <em>or</em> AI report</li>
+          <li>Use the 2nd check on your revised draft</li>
+        </ul>
+      </div>
+      <div class="card featured best">
+        <span class="tag">Best value</span>
+        <h3>Draft + Final Combo</h3>
+        <div class="price"><s>$15.98</s> $12.99</div>
+        <div class="save">Save $2.99</div>
+        <ul>
+          <li>Similarity + AI report, twice</li>
+          <li>4 reports in total</li>
+          <li>Check your draft, then your final version</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Semester Pack</h3>
+        <div class="price"><s>$39.95</s> $29.99</div>
+        <div class="save">Save $9.96 (just $6 a check)</div>
+        <ul>
+          <li>5 Combo checks (Similarity + AI)</li>
+          <li>Use on any papers, anytime</li>
+          <li>Share with classmates</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Pack checks are valid for 6 months from purchase.</p>
   </div>
 </section>
 
@@ -215,15 +266,28 @@
           <div>
             <label for="service">Report needed</label>
             <select id="service" name="service" required>
-              <option value="Similarity + AI report ($7.99)">Similarity + AI report ($7.99)</option>
-              <option value="Similarity report only ($4.99)">Similarity report only ($4.99)</option>
-              <option value="AI report only ($4.99)">AI report only ($4.99)</option>
+              <optgroup label="Single checks">
+                <option value="Combo: Similarity + AI ($7.99)">Combo: Similarity + AI ($7.99)</option>
+                <option value="Similarity report only ($4.99)">Similarity report only ($4.99)</option>
+                <option value="AI report only ($4.99)">AI report only ($4.99)</option>
+              </optgroup>
+              <optgroup label="Value packs">
+                <option value="Double Check: Similarity x2 ($8.49)">Double Check: Similarity ×2 ($8.49)</option>
+                <option value="Double Check: AI x2 ($8.49)">Double Check: AI ×2 ($8.49)</option>
+                <option value="Draft + Final Combo ($12.99)">Draft + Final Combo ($12.99)</option>
+                <option value="Semester Pack: 5 Combo checks ($29.99)">Semester Pack: 5 Combo checks ($29.99)</option>
+              </optgroup>
             </select>
           </div>
           <div>
-            <label for="docs">Number of documents</label>
+            <label for="docs">Quantity</label>
             <input id="docs" name="documents" type="number" min="1" value="1" required>
           </div>
+        </div>
+
+        <div class="upsell" id="upsell">
+          <span id="upsellText"></span>
+          <button type="button" class="upsell-btn" id="upsellBtn">Upgrade</button>
         </div>
 
         <div class="row">
@@ -271,6 +335,10 @@
     <details>
       <summary>How fast will I get my report?</summary>
       <p>Usually within a few hours of payment. If you're on a tight deadline, choose "As soon as possible" in the form.</p>
+    </details>
+    <details>
+      <summary>How do the value packs work?</summary>
+      <p>Buy a pack once, then email us whenever you want to use a check: for example, check your draft today and your final version next week. Pack checks are valid for 6 months.</p>
     </details>
     <details>
       <summary>How do I pay?</summary>
@@ -326,6 +394,26 @@
     btn.disabled = true;
     btn.textContent = "Sending…";
   });
+
+  // "Make it a meal" style upsell: suggest the matching pack when a single check is picked.
+  const UPSELLS = {
+    "Combo: Similarity + AI ($7.99)": ["Revising your paper? Get a 2nd Combo check for just <strong>$5 more</strong> with Draft + Final.", "Draft + Final Combo ($12.99)"],
+    "Similarity report only ($4.99)": ["Checking again after edits? Add a 2nd check for just <strong>$3.50 more</strong>.", "Double Check: Similarity x2 ($8.49)"],
+    "AI report only ($4.99)": ["Checking again after edits? Add a 2nd check for just <strong>$3.50 more</strong>.", "Double Check: AI x2 ($8.49)"]
+  };
+  const service = document.getElementById("service");
+  const upsell = document.getElementById("upsell");
+  function refreshUpsell() {
+    const u = UPSELLS[service.value];
+    upsell.classList.toggle("show", !!u);
+    if (u) document.getElementById("upsellText").innerHTML = u[0];
+  }
+  document.getElementById("upsellBtn").addEventListener("click", () => {
+    service.value = UPSELLS[service.value][1];
+    refreshUpsell();
+  });
+  service.addEventListener("change", refreshUpsell);
+  refreshUpsell();
 
   // Show the confirmation when the client comes back after booking.
   const sent = new URLSearchParams(window.location.search).get("sent");
