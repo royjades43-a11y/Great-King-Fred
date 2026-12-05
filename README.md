@@ -1,4 +1,4 @@
-# ClearCheck booking site
+# PaperScan Hub booking site
 
 A one-page site where clients book a similarity/AI report check for their paper.
 
@@ -11,5 +11,5 @@ A one-page site where clients book a similarity/AI report check for their paper.
 Repo → Settings → Pages → Deploy from branch → pick the branch and `/ (root)`.
 
 ## Customize
-- Business name: search for `ClearCheck`.
+- Business name: search for `PaperScan Hub`.
 - Prices: the Pricing section and the `<option>`s in the form.
