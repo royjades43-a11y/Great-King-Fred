@@ -1,7 +1,7 @@
 # Original Short 07 · Made a mistake today?
 
 **Hook on screen (whole Short):** "MADE A MISTAKE **TODAY?**" (two lines, "TODAY?" in the red box)
-**Length:** 70 words, about 25 seconds at Josh's pace.
+**Length:** 79 words, about 30 seconds at Josh's pace.
 **Style:** the "friend in the car" pep talk, from a reference clip the owner shared (Dec 2026). It's written fresh
 in our own words and our own look; nothing from the clip is copied.
 
