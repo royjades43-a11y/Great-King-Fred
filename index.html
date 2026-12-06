@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PaperScan Hub — Similarity &amp; AI Report Checks for Your Paper</title>
 <meta name="description" content="Get a similarity and AI-writing report on your research paper before you submit. Book in under a minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #14213d;
@@ -16,12 +19,26 @@
     --accent-dark: #1857bd;
     --ok: #1a7f37;
     --radius: 14px;
+    /* Typography: Fraunces (headings, brand) + Inter (body, forms, prices, buttons) */
+    --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
+  h1, h2, h3, .logo {
+    font-family: var(--font-head);
+    font-optical-sizing: auto;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  h3 { font-weight: 600; letter-spacing: -0.005em; }
+  .price, .tag, .save, .btn, .upsell-btn, label, input, select, textarea, button {
+    font-family: var(--font-body);
+  }
+  .price { letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-body);
     color: var(--ink);
     background: var(--bg);
     line-height: 1.6;
@@ -32,7 +49,7 @@
   /* Header */
   header { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
   header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .logo { font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--ink); }
+  .logo { font-size: 1.3rem; text-decoration: none; color: var(--ink); }
   .logo span { color: var(--accent); }
   nav a { margin-left: 22px; text-decoration: none; color: var(--muted); font-weight: 500; }
   nav a:hover { color: var(--ink); }
@@ -48,13 +65,13 @@
 
   /* Hero */
   .hero { padding: 72px 0 56px; text-align: center; }
-  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 16px; }
+  .hero h1 { font-size: clamp(2.3rem, 5.5vw, 3.4rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 16px; }
   .hero p { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
   .badges { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 28px; color: var(--muted); font-size: .95rem; }
   .badges span::before { content: "✓ "; color: var(--ok); font-weight: 700; }
 
   section { padding: 56px 0; }
-  h2 { font-size: 1.8rem; margin: 0 0 8px; text-align: center; }
+  h2 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 8px; text-align: center; }
   .sub { text-align: center; color: var(--muted); margin: 0 0 36px; }
 
   /* Steps */
@@ -74,7 +91,7 @@
 
   .group-title { font-size: 1.15rem; margin: 36px 0 16px; }
   .group-title:first-of-type { margin-top: 0; }
-  .group-title span { font-weight: 400; color: var(--muted); font-size: .95rem; margin-left: 8px; }
+  .group-title span { font-family: var(--font-body); font-weight: 400; color: var(--muted); font-size: .95rem; margin-left: 8px; }
   .price s { color: var(--muted); font-weight: 500; font-size: 1.1rem; margin-right: 4px; }
   .save { color: var(--ok); font-weight: 600; font-size: .9rem; }
   .card.best { border-color: var(--ok); }
