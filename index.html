@@ -397,6 +397,11 @@
   form.action = "https://formsubmit.co/" + ORDER_EMAIL;
 
   form.addEventListener("submit", (e) => {
+    if (ORDER_EMAIL.includes("YOUR_EMAIL_HERE")) {
+      e.preventDefault();
+      alert("Online booking opens very soon. Please check back shortly!");
+      return;
+    }
     const file = form.attachment.files[0];
     if (file && file.size > 5 * 1024 * 1024) {
       e.preventDefault();
