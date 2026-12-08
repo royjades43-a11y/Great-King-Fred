@@ -124,6 +124,67 @@
   details p { color: var(--muted); margin: 10px 0 0; }
 
   footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .85rem; text-align: center; background: var(--card); }
+
+  /* ===== Brand look from the TikTok designs ===== */
+  :root { --navy: #0b1326; --mint: #7ee2a8; --sky: #cfe0ff; }
+  header { background: var(--navy); border-bottom: 1px solid rgba(255,255,255,.08); }
+  header .logo { color: #fff; }
+  header .logo span { color: #7eb0ff; }
+  nav a { color: #b8c4dc; }
+  nav a:hover { color: #fff; }
+
+  .hero {
+    background: radial-gradient(1100px 700px at 85% -10%, #2f6fe0 0%, #14213d 55%, var(--navy) 100%);
+    color: #fff; text-align: left; padding: 72px 0 84px; overflow: hidden;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .hero h1 { color: #fff; margin: 14px 0 18px; }
+  .hero h1 em, .cta-band h2 em { font-style: normal; color: var(--mint); }
+  .hero p { color: var(--sky); margin: 0 0 28px; max-width: 540px; }
+  .eyebrow { display: inline-block; background: rgba(126,226,168,.14); color: var(--mint); border: 1px solid rgba(126,226,168,.35); padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: .9rem; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn.ghost { background: transparent; border: 2px solid rgba(255,255,255,.55); color: #fff; padding: 12px 26px; }
+  .btn.ghost:hover { background: rgba(255,255,255,.1); }
+  .hero .badges { justify-content: flex-start; color: var(--sky); }
+  .hero .badges span::before { color: var(--mint); }
+
+  .phone { justify-self: center; width: 300px; height: 600px; border-radius: 44px; background: #05080f; padding: 12px;
+    box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 2px #2a3550; transform: rotate(3deg); }
+  .screen { text-align: left; height: 100%; border-radius: 34px; background: #f7f8fb; color: var(--ink); padding: 54px 20px 20px; position: relative; overflow: hidden; }
+  .notch { position: absolute; top: 14px; left: 50%; width: 96px; height: 24px; margin-left: -48px; background: #05080f; border-radius: 14px; }
+  .rep-head { display: flex; justify-content: space-between; align-items: center; }
+  .rep-logo { font-family: var(--font-head); font-weight: 700; font-size: 1rem; white-space: nowrap; }
+  .rep-logo span { color: var(--accent); }
+  .rep-tag { font-size: .7rem; font-weight: 700; color: var(--muted); background: #e9edf4; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .rep-title { font-size: .8rem; color: var(--muted); margin: 14px 0 18px; }
+  .rings { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+  .ring { aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; text-align: center;
+    background: radial-gradient(closest-side, #fff 78%, transparent 79%), conic-gradient(var(--c) calc(var(--v) * 1%), #e3e7ee 0); }
+  .ring b { font-family: var(--font-body); font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; }
+  .ring small { font-size: .7rem; color: var(--muted); font-weight: 600; }
+  .rep-sub { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 10px; }
+  .src { display: grid; grid-template-columns: 1fr 34px; align-items: center; gap: 4px 8px; font-size: .78rem; margin-bottom: 10px; }
+  .src span { grid-column: 1 / -1; }
+  .src i { height: 7px; border-radius: 4px; background: #9cc0ff; display: block; }
+  .src em { font-style: normal; font-weight: 700; text-align: right; }
+  .rep-ok { margin-top: 18px; text-align: center; background: #e5f4e4; color: var(--ok); font-weight: 700; font-size: .85rem; padding: 10px; border-radius: 12px; }
+  .rep-ok::before { content: "✓ "; }
+
+  .cta-band { background: radial-gradient(900px 500px at 15% 0%, #2f6fe0 0%, #14213d 60%, var(--navy) 100%); color: #fff; text-align: center; padding: 72px 0; }
+  .cta-band h2 { color: #fff; font-size: clamp(2rem, 4.5vw, 2.8rem); }
+  .cta-band p { color: var(--sky); margin: 8px 0 28px; }
+  footer { background: var(--navy); color: #8a98b8; border-top: 1px solid rgba(255,255,255,.08); }
+
+  @media (max-width: 860px) {
+    .hero { text-align: center; padding: 52px 0 64px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .hero-ctas, .hero .badges { justify-content: center; }
+    .phone { width: 260px; height: 520px; transform: none; }
+    .ring b { font-size: 1.3rem; }
+    .screen { padding: 50px 16px 16px; }
+    .rep-logo { font-size: .9rem; }
+  }
 </style>
 </head>
 <body>
@@ -141,14 +202,40 @@
 </header>
 
 <div class="hero">
-  <div class="wrap">
-    <h1>Check your paper before you submit it</h1>
-    <p>Get a full similarity report and AI-writing report on your research paper, essay or thesis. Book in under a minute. We'll email you to get started.</p>
-    <a href="#order" class="btn big">Book a check</a>
-    <div class="badges">
-      <span>Fast turnaround</span>
-      <span>Not stored in any repository</span>
-      <span>Private and confidential</span>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Similarity + AI reports from $4.99</span>
+      <h1>Check your paper before you <em>submit</em> it</h1>
+      <p>See your similarity score and AI-writing score before your lecturer does. Book in under a minute and we'll email you to get started.</p>
+      <div class="hero-ctas">
+        <a href="#order" class="btn big">Book a check</a>
+        <a href="#pricing" class="btn big ghost">See pricing</a>
+      </div>
+      <div class="badges">
+        <span>Fast turnaround</span>
+        <span>Not stored in any repository</span>
+        <span>Private and confidential</span>
+      </div>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="rep-head">
+          <div class="rep-logo">PaperScan <span>Hub</span></div>
+          <div class="rep-tag">Sample report</div>
+        </div>
+        <div class="rep-title">Research_Paper_Final.docx</div>
+        <div class="rings">
+          <div class="ring" style="--v:9;--c:#1a7f37"><b>9%</b><small>Similarity</small></div>
+          <div class="ring" style="--v:4;--c:#1f6feb"><b>4%</b><small>AI-writing</small></div>
+        </div>
+        <div class="rep-sub">Top matched sources</div>
+        <div class="src"><span>Journal article</span><i style="width:58%"></i><em>4%</em></div>
+        <div class="src"><span>University website</span><i style="width:38%"></i><em>3%</em></div>
+        <div class="src"><span>Student paper</span><i style="width:26%"></i><em>2%</em></div>
+        <div class="rep-ok">Ready to submit</div>
+      </div>
     </div>
   </div>
 </div>
@@ -369,6 +456,14 @@
       <summary>Is my document kept private?</summary>
       <p>Yes. Your paper is used only to run your report and is deleted after delivery.</p>
     </details>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Book a check in <em>60 seconds</em></h2>
+    <p>Similarity + AI reports for your research paper, from $4.99.</p>
+    <a href="#order" class="btn big">Book a check</a>
   </div>
 </section>
 
