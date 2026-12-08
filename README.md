@@ -3,7 +3,7 @@
 A one-page site where clients book a similarity/AI report check for their paper.
 
 ## Setup (2 minutes)
-1. Open `index.html`, find `const ORDER_EMAIL = "YOUR_EMAIL_HERE@example.com";` and put in your email.
+1. Open `index.html`, `const ORDER_EMAIL` is set to orders@paperscannhub.com.
 2. Submit one test order on the live site. FormSubmit emails you an activation link. Click it once.
 3. From then on, every order (name, email, report type, deadline, phone, notes, and the uploaded file if there is one) lands in your inbox.
 
