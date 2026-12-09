@@ -187,6 +187,22 @@
     .screen { padding: 50px 16px 16px; }
     .rep-logo { font-size: .9rem; }
   }
+
+  /* Before / after */
+  .change h2 em { font-style: normal; color: var(--ok); }
+  .ba { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: stretch; max-width: 900px; margin: 0 auto; }
+  .ba-col { border-radius: var(--radius); padding: 26px 28px; }
+  .ba-col ul { list-style: none; padding: 0; margin: 0; }
+  .ba-col li { padding: 9px 0 9px 32px; position: relative; font-weight: 500; }
+  .ba-label { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+  .before { background: #fff; border: 1px solid var(--line); color: var(--muted); }
+  .before .ba-label { color: #b4441c; }
+  .before li::before { content: "✕"; position: absolute; left: 4px; color: #d9534f; font-weight: 700; }
+  .after { background: #0b1326; color: #fff; box-shadow: 0 20px 50px rgba(11,19,38,.25); }
+  .after .ba-label { color: var(--mint); }
+  .after li::before { content: "✓"; position: absolute; left: 4px; color: var(--mint); font-weight: 700; }
+  .ba-arrow { align-self: center; font-size: 2rem; color: var(--accent); font-weight: 700; }
+  @media (max-width: 760px) { .ba { grid-template-columns: 1fr; } .ba-arrow { transform: rotate(90deg); justify-self: center; } }
 </style>
 </head>
 <body>
@@ -198,7 +214,7 @@
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a href="#order" class="btn">Book a check</a>
+      <a href="#order" class="btn">Check my paper</a>
     </nav>
   </div>
 </header>
@@ -207,16 +223,16 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="eyebrow">Similarity + AI reports from $4.99</span>
-      <h1>Check your paper before you <em>submit</em> it</h1>
-      <p>See your similarity score and AI-writing score before your lecturer does. Book in under a minute and we'll email you to get started.</p>
+      <h1>Hit submit with <em>confidence</em></h1>
+      <p>No more guessing what your similarity or AI score will be. See both before your lecturer does, fix anything that's flagged, and hand in knowing your paper is ready.</p>
       <div class="hero-ctas">
-        <a href="#order" class="btn big">Book a check</a>
+        <a href="#order" class="btn big">Check my paper</a>
         <a href="#pricing" class="btn big ghost">See pricing</a>
       </div>
       <div class="badges">
-        <span>Fast turnaround</span>
-        <span>Not stored in any repository</span>
-        <span>Private and confidential</span>
+        <span>Your results in hours, not days</span>
+        <span>Your paper is never stored</span>
+        <span>Only you see your report</span>
       </div>
     </div>
 
@@ -242,25 +258,53 @@
   </div>
 </div>
 
+<section id="change" class="change">
+  <div class="wrap">
+    <h2>From worried to <em>ready</em></h2>
+    <p class="sub">What changes when you check before you submit.</p>
+    <div class="ba">
+      <div class="ba-col before">
+        <div class="ba-label">Without a check</div>
+        <ul>
+          <li>Hoping your score isn't too high</li>
+          <li>Worrying your own writing gets flagged as AI</li>
+          <li>Refreshing the submission page at 11:58pm</li>
+          <li>Finding out when your lecturer does</li>
+        </ul>
+      </div>
+      <div class="ba-arrow" aria-hidden="true">&rarr;</div>
+      <div class="ba-col after">
+        <div class="ba-label">With PaperScan Hub</div>
+        <ul>
+          <li>You know your exact score</li>
+          <li>You've fixed what was flagged</li>
+          <li>You submit early, with time to spare</li>
+          <li>You hand in your work with confidence</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="how">
   <div class="wrap">
-    <h2>How it works</h2>
-    <p class="sub">Three steps.</p>
+    <h2>Ready in 3 simple steps</h2>
+    <p class="sub">No account, no software, no waiting around.</p>
     <div class="grid3">
       <div class="card">
         <div class="num">1</div>
-        <h3>Book your check</h3>
-        <p>Fill in the short form with your email and the report you need. You can attach your paper now or send it later.</p>
+        <h3>Tell us what you need</h3>
+        <p>Pick your check and leave your email. It takes under a minute, and you can attach your paper now or later.</p>
       </div>
       <div class="card">
         <div class="num">2</div>
-        <h3>We email you</h3>
-        <p>We reach out by email to confirm your order, collect your document and arrange payment.</p>
+        <h3>Get a quick reply</h3>
+        <p>You get an email confirming your order and how to pay, so you know exactly what happens next.</p>
       </div>
       <div class="card">
         <div class="num">3</div>
-        <h3>Get your report</h3>
-        <p>You receive the full PDF report showing your similarity score, matched sources and AI-writing score.</p>
+        <h3>See exactly where you stand</h3>
+        <p>Your PDF report shows your score, every matched source and your AI-writing score, so you know what to fix before you submit.</p>
       </div>
     </div>
   </div>
@@ -277,9 +321,9 @@
         <h3>Similarity report</h3>
         <div class="price">$4.99 <small>/ check</small></div>
         <ul>
-          <li>Overall similarity percentage</li>
-          <li>Highlighted matched sources</li>
-          <li>Full downloadable PDF</li>
+          <li>Know your exact similarity %</li>
+          <li>See every matching sentence and its source</li>
+          <li>Keep your full PDF report</li>
         </ul>
       </div>
       <div class="card featured">
@@ -288,18 +332,18 @@
         <div class="price">$7.99 <small>/ check</small></div>
         <div class="save">Save $1.99 vs. buying separately</div>
         <ul>
-          <li>Similarity report</li>
-          <li>AI-writing report</li>
-          <li>Both reports as PDFs</li>
+          <li>Both scores, so nothing surprises you</li>
+          <li>Every match and flagged passage shown</li>
+          <li>Both reports as PDFs to keep</li>
         </ul>
       </div>
       <div class="card">
         <h3>AI report only</h3>
         <div class="price">$4.99 <small>/ check</small></div>
         <ul>
-          <li>AI-writing detection score</li>
-          <li>Highlighted flagged passages</li>
-          <li>Full downloadable PDF</li>
+          <li>See your AI-writing score</li>
+          <li>Spot passages that may read as AI-written</li>
+          <li>Keep your full PDF report</li>
         </ul>
       </div>
     </div>
@@ -311,9 +355,9 @@
         <div class="price"><s>$9.98</s> $8.49</div>
         <div class="save">Save $1.49</div>
         <ul>
-          <li>2 checks of one report type</li>
+          <li>Check, fix, then check again</li>
           <li>Similarity <em>or</em> AI report</li>
-          <li>Use the 2nd check on your revised draft</li>
+          <li>Confirm your fixes worked</li>
         </ul>
       </div>
       <div class="card featured best">
@@ -322,9 +366,9 @@
         <div class="price"><s>$15.98</s> $12.99</div>
         <div class="save">Save $2.99</div>
         <ul>
-          <li>Similarity + AI report, twice</li>
-          <li>4 reports in total</li>
-          <li>Check your draft, then your final version</li>
+          <li>Check your draft and your final version</li>
+          <li>Similarity + AI, twice (4 reports)</li>
+          <li>Submit knowing your fixes worked</li>
         </ul>
       </div>
       <div class="card">
@@ -332,9 +376,9 @@
         <div class="price"><s>$39.95</s> $29.99</div>
         <div class="save">Save $9.96 (just $6 a check)</div>
         <ul>
-          <li>5 Combo checks (Similarity + AI)</li>
-          <li>Use on any papers, anytime</li>
-          <li>Share with classmates</li>
+          <li>5 Combo checks for every paper this term</li>
+          <li>Use them whenever you need one</li>
+          <li>Split the cost with classmates</li>
         </ul>
       </div>
     </div>
@@ -345,7 +389,7 @@
 <section id="order">
   <div class="wrap">
     <h2>Book your check</h2>
-    <p class="sub">Leave your email and we'll contact you shortly.</p>
+    <p class="sub">Leave your email and you'll hear back shortly.</p>
 
     <div class="card form-card">
       <form id="orderForm" method="POST" enctype="multipart/form-data">
@@ -444,28 +488,28 @@
     </details>
     <details>
       <summary>How do the value packs work?</summary>
-      <p>Buy a pack once, then email us whenever you want to use a check: for example, check your draft today and your final version next week. Pack checks are valid for 6 months.</p>
+      <p>Buy once, then use a check whenever you need one: check your draft today and your final version next week. Pack checks are valid for 6 months.</p>
     </details>
     <details>
       <summary>How do I pay?</summary>
-      <p>We'll send payment options when we email you to confirm the order.</p>
+      <p>You'll get payment options in your confirmation email.</p>
     </details>
     <details>
       <summary>Do I have to upload my paper here?</summary>
-      <p>No. Just leave your email and we'll contact you. You can send the document then.</p>
+      <p>No. Just leave your email, and you can send your paper when you get the confirmation email.</p>
     </details>
     <details>
       <summary>Is my document kept private?</summary>
-      <p>Yes. Your paper is used only to run your report and is deleted after delivery.</p>
+      <p>Yes. Your paper is used only to run your report, only you receive the results, and it's deleted after delivery.</p>
     </details>
   </div>
 </section>
 
 <section class="cta-band">
   <div class="wrap">
-    <h2>Book a check in <em>60 seconds</em></h2>
-    <p>Similarity + AI reports for your research paper, from $4.99.</p>
-    <a href="#order" class="btn big">Book a check</a>
+    <h2>Know your score <em>before</em> you submit</h2>
+    <p>Start in 60 seconds. Similarity + AI reports from $4.99, usually back within hours.</p>
+    <a href="#order" class="btn big">Check my paper</a>
   </div>
 </section>
 
