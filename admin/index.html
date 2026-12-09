@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1326">
+<title>PaperScan Hub Orders</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b1326; --ink: #14213d; --muted: #5b6475; --line: #e3e7ee; --bg: #f2f4f8;
+    --blue: #1f6feb; --green: #1a7f37; --mint: #7ee2a8; --red: #c62828;
+    --head: "Fraunces", Georgia, serif; --body: "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--body); background: var(--bg); color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  button, input, select, textarea { font: inherit; }
+  .top { background: radial-gradient(700px 300px at 90% -40%, #2f6fe0, #14213d 60%, var(--navy)); color: #fff; padding: calc(16px + env(safe-area-inset-top)) 16px 18px; position: sticky; top: 0; z-index: 5; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .logo { font-family: var(--head); font-weight: 700; font-size: 1.25rem; }
+  .logo span { color: #7eb0ff; }
+  .icon-btn { background: rgba(255,255,255,.12); border: 0; color: #fff; width: 40px; height: 40px; border-radius: 12px; font-size: 1.15rem; cursor: pointer; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+  .stat { background: rgba(255,255,255,.1); border-radius: 12px; padding: 10px; }
+  .stat b { display: block; font-size: 1.25rem; font-weight: 800; }
+  .stat small { color: #cfe0ff; font-size: .72rem; }
+  .tools { padding: 12px 16px 0; }
+  .search { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: .88rem; cursor: pointer; }
+  .tab.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .list { padding: 0 16px 110px; display: grid; gap: 10px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; cursor: pointer; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .name { font-weight: 700; }
+  .meta { color: var(--muted); font-size: .85rem; margin-top: 4px; }
+  .svc { font-size: .9rem; margin-top: 8px; }
+  .pill { font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .s-New { background: #e7f1fb; color: var(--blue); }
+  .s-Contacted { background: #f9eeda; color: #8a5a00; }
+  .s-Paid { background: #efedff; color: #5b3fd1; }
+  .s-In\ progress { background: #f9ece7; color: #b4441c; }
+  .s-Delivered { background: #e5f4e4; color: var(--green); }
+  .s-Cancelled { background: #f0efec; color: #77736b; }
+  .packs { font-size: .78rem; font-weight: 700; color: var(--green); margin-top: 6px; }
+  .empty { text-align: center; color: var(--muted); padding: 50px 20px; }
+  .fab { position: fixed; right: 18px; bottom: calc(22px + env(safe-area-inset-bottom)); background: var(--blue); color: #fff; border: 0; border-radius: 16px; padding: 15px 20px; font-weight: 700; box-shadow: 0 10px 30px rgba(31,111,235,.4); cursor: pointer; }
+  .sheet-bg { position: fixed; inset: 0; background: rgba(11,19,38,.5); display: none; z-index: 10; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 22px 22px 0 0; padding: 20px 18px calc(24px + env(safe-area-inset-bottom)); z-index: 11; display: none; max-width: 640px; margin: 0 auto; }
+  .open .sheet-bg, .open .sheet { display: block; }
+  .close { float: right; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #eef1f6; font-size: 1rem; cursor: pointer; margin: -4px -4px 0 8px; }
+  .sheet h2 { font-family: var(--head); margin: 0 0 4px; font-size: 1.5rem; }
+  .sec { margin-top: 18px; }
+  .lab { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 13px; font-weight: 600; font-size: .88rem; cursor: pointer; }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label.f { display: block; font-size: .85rem; font-weight: 600; margin: 10px 0 5px; }
+  .in { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+  textarea.in { min-height: 80px; resize: vertical; }
+  .counter { display: flex; align-items: center; gap: 12px; }
+  .counter button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+  .counter b { font-size: 1.1rem; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn { display: block; text-align: center; text-decoration: none; border: 0; border-radius: 12px; padding: 13px; font-weight: 700; cursor: pointer; }
+  .btn.blue { background: var(--blue); color: #fff; }
+  .btn.green { background: #25d366; color: #0b1326; }
+  .btn.ghost { background: #eef1f6; color: var(--ink); }
+  .btn.full { grid-column: 1 / -1; }
+  .kv { display: grid; grid-template-columns: 90px 1fr; gap: 4px 10px; font-size: .92rem; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; word-break: break-word; }
+  .login { max-width: 420px; margin: 60px auto; padding: 0 20px; }
+  .login .card { cursor: default; padding: 22px; }
+  .login h1 { font-family: var(--head); margin: 0 0 6px; }
+  .hint { color: var(--muted); font-size: .86rem; }
+  .toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 12px; font-weight: 600; font-size: .9rem; display: none; z-index: 20; }
+  .err { color: var(--red); font-weight: 600; font-size: .9rem; margin-top: 10px; }
+  @media (min-width: 720px) { .list { grid-template-columns: 1fr 1fr; max-width: 1000px; margin: 0 auto; } .stats { max-width: 600px; } }
+</style>
+</head>
+<body>
+
+<!-- Locked screen -->
+<div id="loginView" class="login" hidden>
+  <div class="card">
+    <h1>PaperScan <span style="color:var(--blue)">Hub</span></h1>
+    <p class="hint">Orders app. Enter your passcode to open it.</p>
+    <label class="f" for="apiIn">Orders connection (Apps Script web app URL)</label>
+    <input class="in" id="apiIn" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+    <label class="f" for="keyIn">Passcode</label>
+    <input class="in" id="keyIn" type="password" autocomplete="current-password">
+    <button class="btn blue full" id="loginBtn" style="width:100%;margin-top:16px">Open orders</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+</div>
+
+<!-- Main app -->
+<div id="appView" hidden>
+  <div class="top">
+    <div class="bar">
+      <div class="logo">PaperScan <span>Hub</span></div>
+      <div>
+        <button class="icon-btn" id="refreshBtn" title="Refresh">↻</button>
+        <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stNew">0</b><small>New</small></div>
+      <div class="stat"><b id="stActive">0</b><small>To do</small></div>
+      <div class="stat"><b id="stDone">0</b><small>Delivered (month)</small></div>
+      <div class="stat"><b id="stRev">$0</b><small>Paid (month)</small></div>
+    </div>
+  </div>
+  <div class="tools"><input class="search" id="search" placeholder="Search name, email or order ID" autocomplete="off"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="list" id="list"></div>
+  <button class="fab" id="addBtn">+ Add order</button>
+</div>
+
+<div id="sheetWrap">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" id="sheet"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../config.js"></script>
+<script>
+const STATUSES = ["New", "Contacted", "Paid", "In progress", "Delivered", "Cancelled"];
+const ACTIVE = ["Contacted", "Paid", "In progress"];
+const SERVICES = [
+  "Combo: Similarity + AI ($7.99)", "Similarity report only ($4.99)", "AI report only ($4.99)",
+  "Double Check: Similarity x2 ($8.49)", "Double Check: AI x2 ($8.49)",
+  "Draft + Final Combo ($12.99)", "Semester Pack: 5 Combo checks ($29.99)"
+];
+const store = {
+  get api() { return localStorage.getItem("psh_api") || (window.PSH_CONFIG || {}).ordersApi || ""; },
+  set api(v) { localStorage.setItem("psh_api", v); },
+  get key() { return localStorage.getItem("psh_key") || ""; },
+  set key(v) { localStorage.setItem("psh_key", v); },
+  get pay() { return localStorage.getItem("psh_pay") || ""; },
+  set pay(v) { localStorage.setItem("psh_pay", v); }
+};
+let orders = [];
+let filter = "All";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (n) => "$" + (Number(n) || 0).toFixed(2).replace(/\.00$/, "");
+
+async function api(action, extra = {}) {
+  const res = await fetch(store.api, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(Object.assign({ action, key: store.key }, extra))
+  });
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || "failed");
+  return data;
+}
+
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.style.display = "block";
+  clearTimeout(toast.t); toast.t = setTimeout(() => (t.style.display = "none"), 2200);
+}
+
+function ago(iso) {
+  const s = (Date.now() - new Date(iso)) / 1000;
+  if (s < 60) return "just now";
+  if (s < 3600) return Math.floor(s / 60) + "m ago";
+  if (s < 86400) return Math.floor(s / 3600) + "h ago";
+  if (s < 86400 * 7) return Math.floor(s / 86400) + "d ago";
+  return new Date(iso).toLocaleDateString();
+}
+
+// ---------- login ----------
+function showLogin(msg) {
+  $("appView").hidden = true; $("loginView").hidden = false;
+  $("apiIn").value = store.api; $("keyIn").value = "";
+  $("loginErr").textContent = msg || "";
+}
+$("loginBtn").onclick = async () => {
+  store.api = $("apiIn").value.trim(); store.key = $("keyIn").value;
+  $("loginErr").textContent = "";
+  if (!store.api) { $("loginErr").textContent = "Paste the web app URL first."; return; }
+  try { await load(); $("loginView").hidden = true; $("appView").hidden = false; }
+  catch (e) { $("loginErr").textContent = e.message === "unauthorized" ? "Wrong passcode." : "Couldn't connect. Check the URL and your internet."; }
+};
+
+// ---------- data ----------
+async function load(quiet) {
+  const data = await api("list");
+  // The sheet keeps a leading ' on values like "+254…" so they aren't read as formulas: hide it here.
+  orders = (data.orders || []).map((o) => {
+    for (const k in o) if (typeof o[k] === "string" && /^'[=+\-@]/.test(o[k])) o[k] = o[k].slice(1);
+    return o;
+  });
+  render();
+  if (!quiet) toast("Up to date");
+}
+
+function stats() {
+  const now = new Date(), month = (d) => { d = new Date(d); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); };
+  $("stNew").textContent = orders.filter((o) => o.status === "New").length;
+  $("stActive").textContent = orders.filter((o) => ACTIVE.includes(o.status)).length;
+  $("stDone").textContent = orders.filter((o) => o.status === "Delivered" && month(o.updated)).length;
+  $("stRev").textContent = money(orders.filter((o) => o.status !== "Cancelled" && month(o.created)).reduce((a, o) => a + (Number(o.paid) || 0), 0));
+}
+
+function render() {
+  stats();
+  const tabs = ["All", "To do", ...STATUSES, "Packs"];
+  $("tabs").innerHTML = tabs.map((t) => {
+    const n = t === "All" ? orders.length : t === "To do" ? orders.filter((o) => ACTIVE.includes(o.status)).length
+      : t === "Packs" ? orders.filter(isPack).length : orders.filter((o) => o.status === t).length;
+    return `<button class="tab ${t === filter ? "on" : ""}" data-t="${t}">${t} ${n ? "· " + n : ""}</button>`;
+  }).join("");
+  const q = $("search").value.trim().toLowerCase();
+  const shown = orders.filter((o) => {
+    if (filter === "To do" && !ACTIVE.includes(o.status)) return false;
+    if (filter === "Packs" && !isPack(o)) return false;
+    if (STATUSES.includes(filter) && o.status !== filter) return false;
+    return !q || [o.name, o.email, o.id, o.phone].join(" ").toLowerCase().includes(q);
+  });
+  $("list").innerHTML = shown.length ? shown.map((o) => `
+    <div class="card" data-id="${esc(o.id)}">
+      <div class="row"><div class="name">${esc(o.name)}</div><span class="pill s-${esc(o.status)}">${esc(o.status)}</span></div>
+      <div class="meta">${esc(o.email)} · ${ago(o.created)}</div>
+      <div class="svc">${esc(o.service)}${Number(o.quantity) > 1 ? " × " + esc(o.quantity) : ""} · <b>${money(o.price)}</b>${Number(o.paid) ? " · paid " + money(o.paid) : ""}</div>
+      ${isPack(o) ? `<div class="packs">${left(o)} of ${esc(o.checks_total)} check${left(o) === 1 ? "" : "s"} left</div>` : ""}
+    </div>`).join("")
+    : `<div class="empty">${orders.length ? "No orders match." : "No orders yet. New bookings from paperscannhub.com appear here."}</div>`;
+}
+const isPack = (o) => Number(o.checks_total) > 1;
+const left = (o) => Math.max(0, (Number(o.checks_total) || 0) - (Number(o.checks_used) || 0));
+
+$("tabs").onclick = (e) => { const t = e.target.closest(".tab"); if (t) { filter = t.dataset.t; render(); } };
+$("search").oninput = render;
+$("list").onclick = (e) => { const c = e.target.closest(".card"); if (c) openOrder(c.dataset.id); };
+$("refreshBtn").onclick = () => load().catch(() => toast("Couldn't refresh"));
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("appView").hidden) load(true).catch(() => {}); });
+
+// ---------- sheet ----------
+function openSheet(html) { $("sheet").innerHTML = '<button class="close" id="closeSheet" aria-label="Close">✕</button>' + html; $("closeSheet").onclick = closeSheet; $("sheetWrap").classList.add("open"); $("sheet").scrollTop = 0; }
+function closeSheet() { $("sheetWrap").classList.remove("open"); }
+$("sheetBg").onclick = closeSheet;
+
+async function save(o, fields, msg) {
+  try {
+    const data = await api("update", { id: o.id, fields });
+    const fresh = data.order; for (const k in fresh) if (typeof fresh[k] === "string" && /^'[=+\-@]/.test(fresh[k])) fresh[k] = fresh[k].slice(1);
+    Object.assign(o, fresh); render(); toast(msg || "Saved"); return true;
+  } catch (e) { toast("Couldn't save. Check your connection."); return false; }
+}
+
+function emailLink(o) {
+  const pay = store.pay ? `\n\nHow to pay:\n${store.pay}` : "";
+  const subject = `Your PaperScan Hub order (${o.id})`;
+  const body = `Hi ${o.name.split(" ")[0]},\n\nThanks for booking with PaperScan Hub!\n\nOrder: ${o.service}${Number(o.quantity) > 1 ? " x " + o.quantity : ""}\nTotal: ${money(o.price)}${pay}\n\nOnce payment is received, we'll run your check and email you the full PDF report, usually within a few hours. If you haven't sent your paper yet, just reply to this email with it attached.\n\nBest regards,\nPaperScan Hub Team`;
+  return `mailto:${encodeURIComponent(o.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+function waLink(o) {
+  const digits = String(o.phone || "").replace(/[^\d]/g, "");
+  if (digits.length < 7) return "";
+  const msg = `Hi ${o.name.split(" ")[0]}, this is PaperScan Hub about your order ${o.id} (${o.service}). Total: ${money(o.price)}.`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+}
+
+function openOrder(id) {
+  const o = orders.find((x) => x.id === id); if (!o) return;
+  const wa = waLink(o);
+  openSheet(`
+    <div class="row"><h2>${esc(o.name)}</h2><span class="pill s-${esc(o.status)}">${esc(o.status)}</span></div>
+    <div class="meta">${esc(o.id)} · booked ${ago(o.created)}${o.source === "manual" ? " · added by you" : ""}</div>
+
+    <div class="sec actions">
+      <a class="btn blue" href="${emailLink(o)}">Email client</a>
+      ${wa ? `<a class="btn green" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : `<button class="btn ghost" id="copyEmail">Copy email</button>`}
+    </div>
+
+    <div class="sec"><div class="lab">Status</div>
+      <div class="chips" id="stChips">${STATUSES.map((s) => `<button class="chip ${s === o.status ? "on" : ""}" data-s="${s}">${s}</button>`).join("")}</div>
+    </div>
+
+    <div class="sec"><div class="lab">Order</div>
+      <dl class="kv">
+        <dt>Email</dt><dd>${esc(o.email)}</dd>
+        ${o.phone ? `<dt>Phone</dt><dd>${esc(o.phone)}</dd>` : ""}
+        <dt>Service</dt><dd>${esc(o.service)}${Number(o.quantity) > 1 ? " × " + esc(o.quantity) : ""}</dd>
+        <dt>Deadline</dt><dd>${esc(o.deadline || "Not given")}</dd>
+        <dt>Price</dt><dd>${money(o.price)}</dd>
+      </dl>
+    </div>
+
+    <div class="sec"><div class="lab">Payment</div>
+      <div class="grid2">
+        <input class="in" id="paidIn" inputmode="decimal" value="${Number(o.paid) || ""}" placeholder="Amount paid">
+        <button class="btn ghost" id="markPaid">Paid in full</button>
+      </div>
+    </div>
+
+    ${isPack(o) || Number(o.checks_total) ? `
+    <div class="sec"><div class="lab">Checks used (${left(o)} left)</div>
+      <div class="counter"><button id="usedMinus">−</button><b id="usedVal">${Number(o.checks_used) || 0} / ${esc(o.checks_total)}</b><button id="usedPlus">+</button></div>
+    </div>` : ""}
+
+    <div class="sec"><div class="lab">Notes</div>
+      <textarea class="in" id="notesIn" placeholder="Anything to remember">${esc(o.notes)}</textarea>
+      <button class="btn ghost" id="saveNotes" style="margin-top:8px;width:100%">Save notes</button>
+    </div>
+  `);
+  $("stChips").onclick = async (e) => {
+    const c = e.target.closest(".chip"); if (!c || c.dataset.s === o.status) return;
+    if (await save(o, { status: c.dataset.s }, "Marked " + c.dataset.s)) openOrder(o.id);
+  };
+  $("markPaid").onclick = async () => {
+    const fields = { paid: o.price };
+    if (["New", "Contacted"].includes(o.status)) fields.status = "Paid";
+    if (await save(o, fields, "Payment saved")) openOrder(o.id);
+  };
+  $("paidIn").onchange = () => save(o, { paid: $("paidIn").value }, "Payment saved");
+  $("saveNotes").onclick = () => save(o, { notes: $("notesIn").value }, "Notes saved");
+  const step = async (d) => {
+    const v = Math.min(Number(o.checks_total) || 0, Math.max(0, (Number(o.checks_used) || 0) + d));
+    if (await save(o, { checks_used: v }, (n => `${n} check${n === 1 ? "" : "s"} left`)(Math.max(0, o.checks_total - v)))) openOrder(o.id);
+  };
+  if ($("usedMinus")) { $("usedMinus").onclick = () => step(-1); $("usedPlus").onclick = () => step(1); }
+  if ($("copyEmail")) $("copyEmail").onclick = () => navigator.clipboard.writeText(o.email).then(() => toast("Email copied"));
+}
+
+// ---------- add order (for DMs and WhatsApp bookings) ----------
+$("addBtn").onclick = () => {
+  openSheet(`
+    <h2>Add an order</h2>
+    <div class="meta">For bookings that came by DM, WhatsApp or email.</div>
+    <label class="f">Name</label><input class="in" id="aName">
+    <label class="f">Email</label><input class="in" id="aEmail" type="email">
+    <label class="f">Phone / WhatsApp (optional)</label><input class="in" id="aPhone" type="tel">
+    <div class="grid2">
+      <div><label class="f">Service</label><select class="in" id="aSvc">${SERVICES.map((s) => `<option>${s}</option>`).join("")}</select></div>
+      <div><label class="f">Quantity</label><input class="in" id="aQty" type="number" min="1" value="1"></div>
+    </div>
+    <label class="f">Deadline (optional)</label><input class="in" id="aDeadline" placeholder="e.g. Friday 5pm">
+    <label class="f">Notes (optional)</label><textarea class="in" id="aNotes"></textarea>
+    <button class="btn blue" id="aSave" style="width:100%;margin-top:16px">Save order</button>
+    <div class="err" id="aErr"></div>
+  `);
+  $("aSave").onclick = async () => {
+    $("aSave").disabled = true;
+    try {
+      const data = await api("add", { name: $("aName").value, email: $("aEmail").value, phone: $("aPhone").value,
+        service: $("aSvc").value, quantity: $("aQty").value, deadline: $("aDeadline").value, notes: $("aNotes").value });
+      orders.unshift(data.order); render(); closeSheet(); toast("Order added");
+    } catch (e) {
+      $("aErr").textContent = e.message === "invalid" ? "Add a name and a valid email." : "Couldn't save. Check your connection.";
+      $("aSave").disabled = false;
+    }
+  };
+};
+
+// ---------- settings ----------
+$("settingsBtn").onclick = () => {
+  openSheet(`
+    <h2>Settings</h2>
+    <label class="f">Payment details (added to the "Email client" message)</label>
+    <textarea class="in" id="payIn" placeholder="e.g. PayPal: orders@paperscannhub.com">${esc(store.pay)}</textarea>
+    <button class="btn blue" id="paySave" style="width:100%;margin-top:10px">Save</button>
+    <div class="sec"><div class="lab">Install on your phone</div>
+      <p class="hint">In Chrome, tap ⋮ then <b>Add to Home screen</b> (or <b>Install app</b>). It opens like a normal app.</p>
+    </div>
+    <button class="btn ghost" id="lockBtn" style="width:100%;margin-top:8px">Lock app on this device</button>
+  `);
+  $("paySave").onclick = () => { store.pay = $("payIn").value.trim(); closeSheet(); toast("Saved"); };
+  $("lockBtn").onclick = () => { localStorage.removeItem("psh_key"); closeSheet(); showLogin(); };
+};
+
+// ---------- start ----------
+(async () => {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if (!store.api || !store.key) return showLogin();
+  try { await load(true); $("appView").hidden = false; }
+  catch (e) { showLogin(e.message === "unauthorized" ? "Enter your passcode." : "Couldn't connect. Check your internet."); }
+})();
+</script>
+</body>
+</html>

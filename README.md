@@ -23,3 +23,9 @@ A simple note or spreadsheet with the email and checks remaining is enough to st
 
 - Each time a client uses a check, add 1 to "Checks used".
 - Keep this tracker **private** (Google Sheets, Excel or your notes app). Never save client emails in this repo, because the repo is public.
+
+## Orders app
+- **paperscannhub.com/admin** is a private, installable app for tracking orders: status, payments,
+  pack checks used, notes, and one-tap email or WhatsApp to the client. It's locked with a passcode.
+- Bookings are saved to a Google Sheet through a small Google Apps Script backend (`apps-script/Code.gs`).
+  Setup steps: `apps-script/SETUP.md`. The connection URL goes in `config.js`.

@@ -475,6 +475,7 @@
   </div>
 </footer>
 
+<script src="config.js"></script>
 <script>
   // ============================================================
   // SETUP: put the email address where you want orders delivered.
@@ -505,6 +506,25 @@
       alert("That file is over 5 MB. Please leave it out and send it by email when we contact you.");
       return;
     }
+    // Also save the order to the PaperScan Hub admin app (Google Sheet), if connected.
+    const api = (window.PSH_CONFIG || {}).ordersApi;
+    if (api) {
+      const order = {
+        action: "order",
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim(),
+        service: form.service.value,
+        quantity: form.documents.value,
+        deadline: form.deadline.value,
+        notes: form.notes.value.trim(),
+        _honey: form._honey.value
+      };
+      try {
+        navigator.sendBeacon(api, new Blob([JSON.stringify(order)], { type: "text/plain" }));
+      } catch (err) { /* the email copy still goes through */ }
+    }
+
     // After sending, FormSubmit brings the client back here to see the confirmation.
     const back = window.location.href.split("#")[0].split("?")[0] +
       "?sent=" + encodeURIComponent(form.email.value.trim()) + "#order";
