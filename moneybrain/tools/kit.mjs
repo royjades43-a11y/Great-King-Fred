@@ -100,6 +100,7 @@ export function bean(o = {}) {
   <path d="M 4 -400 Q 30 -424 40 -402 Q 18 -388 4 -400 Z" fill="${C.olive}" ${K3}/>
   <path d="M -78 -250 C -80 -330 -40 -372 6 -372 C 56 -372 86 -330 82 -260 L 80 -150 C 82 -95 50 -70 0 -70 C -50 -70 -80 -95 -78 -150 Z" fill="${body}" ${K}/>
   <path d="M -56 -296 Q -50 -334 -18 -348" fill="none" stroke="${C.white}" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+  ${o.wear || ""}
   ${o.tie ? `<path d="M -4 -200 L 8 -200 L 14 -150 L 2 -132 L -10 -150 Z" fill="${C.slateDk}" ${K3}/>` : ""}
   ${o.label ? txt(2, -150, o.label, 34, C.ink, { font: "bold" }) : ""}
   ${beanEyes(face.eyes, o.look || 0)}${face.brows}${face.mouth}${old}
