@@ -199,6 +199,10 @@ const ICONS = {
   sink: `${P("M20 100 L180 100 L166 160 Q162 174 148 174 L52 174 Q38 174 34 160 Z")}${P("M140 100 L140 50 Q140 34 124 34 L104 34 M104 34 L104 52")}`
     + `${P("M52 100 Q50 72 76 66 Q100 62 104 86 M84 100 Q86 80 108 78 Q128 78 128 100")}<circle class="f" cx="160" cy="60" r="0"/>${P("M64 120 L136 120", "s thin")}`,
   pcup: `<path d="M50 40 L150 40 L134 184 L66 184 Z" fill="#FFFFFF"/>${P("M50 40 L150 40 L134 184 L66 184 Z")}${P("M54 62 L146 62", "s thin")}`,
+  // video 15 rebuild (literal storytelling) · sets and props
+  bgPlainRoom: `${FLOOR}${G("M-20 128 L220 128", 3)}${G("M178 62 L200 62 L200 137.5 M178 62 L178 137.5 M182 100 L184 100", 5)}${G("M20 70 L40 70 L40 84 L20 84 Z", 3)}`,
+  shockbox: `${P("M40 90 L160 90 L160 170 L40 170 Z")}${P("M70 130 m-18 0 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0")}${P("M70 130 L80 116", "s acc-s")}<circle class="alm-f" cx="128" cy="118" r="10"/>${P("M110 150 L146 150", "s thin")}${P("M40 150 Q10 150 10 186", "s thin")}`,
+  roomframe: `${P("M10 14 L190 14 L190 186 L10 186 Z", "s thin")}`,
 };
 
 export function iconSvg(name, pid = "", labels = ["YOU", "THEM"]) {

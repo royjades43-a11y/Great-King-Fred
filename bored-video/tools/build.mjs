@@ -304,7 +304,10 @@ function sceneCss() {
     .stick .ground { fill: var(--shadow); stroke: none; }
     .stick .f { fill: var(--ink); }
     .stick .bow { fill: var(--accent); stroke: none; }
-    .stick .tat { fill: var(--accent); stroke: none; }`;
+    .stick .tat { fill: var(--accent); stroke: none; }
+    .stick .c { fill: var(--card); stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; }
+    .stick .t { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .stick .a { fill: var(--accent); stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }`;
 }
 
 // The in-composition animation runtime: reads ELS and writes every tween onto one paused

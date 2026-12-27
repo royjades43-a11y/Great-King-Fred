@@ -85,8 +85,8 @@ GY = 690  # where stickmen stand
 HX = 400
 def BG(id, name, at, out=None):
     return I(id, name, 960, 560, 1920, "blur", at, out, color="muted", opacity=0.42, z=1)
-def HOST(id, at, out, poses, mouths, talk=False, x=HX, **k):
-    return ST(id, x, GY, "none" if at == "b00:you're" else "left", at, poses, mouths, out=out, talk=talk, **k)
+def HOST(id, at, out, poses, mouths, talk=False, x=HX, frm=None, **k):
+    return ST(id, x, GY, frm or ("none" if at == "b00:you're" else "left"), at, poses, mouths, out=out, talk=talk, **k)
 def TAG(id, txt, x, y, at, out, size=38, color="muted"):
     return T(id, txt, x, y, size, "bottom", at, out, color=color)
 def CLOUD(id, at, out, inner=None, at2=None, size=66):
@@ -94,105 +94,148 @@ def CLOUD(id, at, out, inner=None, at2=None, size=66):
     if inner: els.append(I(id + "i", inner, 662, 322, size, "pop", at2 or at, out))
     return els
 
-# 1 · the kettle, the promise, then Wilson's plain room ----------------------------------------------------
+# Literal storytelling (STYLE.md, Dec 2026): people in costume, real places, actions acted out.
+FLOORY = 920
+def SEAT(id, x, at, out, poses, mouth, sc=0.85, frm="bottom", chair=True, hip=None, **k):
+    if hip is not None: top = hip - 300 * sc; chair = False
+    else: top = 905 - 424 * sc
+    y = top + 260 * sc; hip = top + 300 * sc
+    cs = (FLOORY - hip) * 200 / 76; cy = FLOORY - 186 / 200 * cs + cs / 2
+    els = [I(id + "ch", "chair", x - 8 * sc / 0.85, cy, cs, "pop", at, out, z=2)] if chair else []
+    return els + [ST(id, x, y, frm, at, poses, mouth, out=out, scale=sc, sit=True, z=3, **k)]
+RESEARCHER = dict(look=["labcoat", "glasses", "short"])
+STUDENT = dict(look=["backpack", "short"])
+WOMAN = dict(look=["long", "dress"])
+OLDER = dict(look=["grey", "glasses", "coat"])
+
+# 1 · the kettle, the promise, then the "just sit and think" experiment, acted out ----------------------
 scenes.append({"id": "hook", "beats": R(0, 26), "elements": [
     BG("bg", "bgKitchen", "b00:you're", "b09:let's"),
-    BG("bg2", "bgLab", "b09:let's", "b27"),
-    HOST("h", "b00:you're", "b27",
-         [["idle", "b00:kettle"], ["chin", "b01:two"], ["search", "b02:hand"], ["shrug", "b03:weren't"], ["embarrassed", "b04:stand"],
-          ["happy", "b05:if"], ["present", "b06:so"], ["count", "b07:you'll"], ["present", "b08:by"], ["presentL", "b09:let's"],
-          ["explain", "b10:in"], ["explainR", "b11:sit"], ["count", "b12:no"], ["count", "b13:no"], ["count", "b14:nothing"],
-          ["chin", "b15:just"], ["explain", "b16:asked"], ["happy", "b17:relaxing"], ["shrug", "b18:most"], ["explain", "b19:many"],
-          ["presentL", "b20:researchers"], ["present", "b21:ages"], ["shrug", "b22:same"], ["explainR", "b23:home"], ["embarrassed", "b24:cheated"],
-          ["handsHips", "b25:checked"], ["lean", "b26:have"]],
-         [["neutral", "b00:you're"], ["neutral", "b01:two"], ["o", "b02:hand"], ["smile", "b03:weren't"], ["grin", "b04:stand"],
-          ["smile", "b05:if"], ["smile", "b09:let's"], ["grin", "b17:relaxing"], ["neutral", "b18:most"], ["smile", "b20:researchers"],
-          ["grin", "b24:cheated"], ["smile", "b26:have"]],
-         move=[[700, GY, "b00:kettle", 0.1], [HX, GY, "b05:if", 1.2]]),
-    I("kt", "kettle", 1000, 610, 190, "pop", "b00:kettle", "b05"),
-    TOP("t0", "waiting for the *kettle*", "b00:waiting", "b01"),
-    I("sw", "stopwatch", 1300, 520, 150, "pop", "b01:two", "b03"),
-    T("swt", "2:00", 1300, 700, 60, "bottom", "b01:minutes", "b02:thirty", weight=800),
-    TOP("t1", "about two *minutes*", "b01:two", "b02"),
-    I("ph", "phone", 900, 470, 130, "pop", "b02:reaching", "b05", sway=6, period=0.5),
-    T("s30", "0:30", 1300, 700, 60, "slam", "b02:thirty", "b03", color="accent", weight=800),
-    TOP("t2", "…your hand reaches for your *phone*", "b02:hand", "b03"),
-    TOP("t3", "no message… just *nothing* to do", "b03:weren't", "b05"),
-    TOP("t4", "you're not *alone*", "b05:sounds", "b06"),
-    # the promise
-    I("p1", "thought", 1060, 560, 200, "pop", "b06:thoughts", "b09"),
-    TAG("p1t", "your thoughts", 1060, 760, "b06:thoughts", "b09"),
-    I("p2", "bolt", 1390, 560, 180, "pop", "b07:electric", "b09", color="accent"),
-    TAG("p2t", "the shock", 1390, 760, "b07:electric", "b09"),
-    I("p3", "bulb", 1700, 560, 180, "pop", "b08:boredom", "b09"),
-    TAG("p3t", "good boredom", 1700, 760, "b08:boredom", "b09"),
-    TOP("t5", "in this video", "b06:so", "b09", color="muted"),
-    # the plain room
-    CARD("c1", "2014 · WILSON ET AL.", "Just sit, and think", "psychologists", 1350, 220, "b10:twenty", "b11"),
-    ST("sit", 1350, 760, "bottom", "b11:sit", [["idle", "b11:sit"], ["headDown", "b18:most"], ["chin", "b19:hard"]],
-       [["neutral", "b11:sit"], ["tight", "b18:most"], ["frown", "b19:concentrate"]], out="b23", scale=0.85, sit=True),
-    I("rc", "clock", 1600, 330, 110, "pop", "b11:minutes", "b23", sway=4, period=1.0),
-    T("rct", "6–15 min", 1600, 440, 40, "bottom", "b11:fifteen", "b15:thoughts", weight=800, color="muted"),
+    BG("bg2", "bgPlainRoom", "b09:let's", "b23:home"),
+    BG("bg3", "bgLiving", "b23:home", "b27"),
+    # the host waits by the kettle; the hand drifts to the phone; then he turns to us
+    ST("h", 700, GY, "none", "b00:you're", [["armsCrossed", "b00:kettle"], ["chin", "b01:two"], ["search", "b02:hand"]],
+       [["neutral", "b00:you're"], ["tight", "b01:minutes"]], out="b02:reaching", exit="cut"),
+    ST("h2", 700, GY, "none", "b02:reaching", [["count", "b02:reaching"], ["count", "b03:weren't"], ["shrug", "b04:stand"]],
+       [["neutral", "b02:reaching"], ["o", "b03:message"], ["grin", "b04:stand"]], out="b05", exit="cut", prop="phone"),
+    HOST("h3", "b05", "b09:let's", [["happy", "b05:sounds"], ["present", "b06:so"], ["count", "b07:you'll"], ["present", "b08:by"]],
+         [["smile", "b05"], ["grin", "b07:shock"], ["smile", "b08:by"]], frm="none", x=700, move=[[HX, GY, "b05:sounds", 1.0]]),
+    I("kt", "kettle", 1000, 640, 190, "pop", "b00:kettle", "b05"),
+    I("ck", "clock", 1300, 330, 130, "pop", "b01:two", "b05", sway=4, period=1.0),
+    T("ckt", "2:00", 1300, 450, 46, "bottom", "b01:minutes", "b02:thirty", weight=800, color="muted"),
+    T("ck30", "0:30", 1300, 450, 46, "slam", "b02:thirty", "b05", weight=800, color="accent"),
+    T("nm", "no new messages", 860, 430, 34, "pop", "b03:message", "b05", color="muted", weight=M),
+    TOP("t0", "waiting for the *kettle*", "b00:waiting", "b02"),
+    TOP("t1", "…and the hand goes for the *phone*", "b02:hand", "b03"),
+    TOP("t2", "no message… just *nothing* to do", "b03:weren't", "b05"),
+    TOP("t3", "you're not *alone*", "b05:sounds", "b06"),
+    # the promise, as three tiny scenes
+    *SEAT("pv1", 1060, "b06:sitting", "b09", [["chin", "b06:sitting"]], [["frown", "b06:hard"]], sc=0.5),
+    I("pv1t", "thought", 1130, 520, 110, "pop", "b06:thoughts", "b09"),
+    I("pv2", "button", 1390, 700, 150, "pop", "b07:electric", "b09"),
+    I("pv2b", "bolt", 1440, 560, 110, "pop", "b07:shock", "b09", color="accent"),
+    ST("pv3", 1720, GY, "bottom", "b08:boredom", [["give", "b08:boredom"]], [["smile", "b08:best"]], out="b09", scale=0.5),
+    I("pv3s", "sink", 1790, 760, 150, "pop", "b08:boredom", "b09"),
+    I("pv3b", "bulb", 1720, 560, 90, "pop", "b08:brain", "b09", pulse=1.08, beat=0.9),
+    TOP("t4", "in this video", "b06:so", "b09", color="muted"),
+    # the experiment: a researcher, a participant, a plain room
+    ST("rs", 1500, GY, "right", "b10:twenty", [["give", "b10:asked"], ["present", "b11:sit"], ["give", "b12:phone"], ["give", "b13:book"],
+                                               ["give", "b14:write"], ["wave", "b15:just"]],
+       [["smile", "b10:twenty"]], out="b15:thoughts", exit=None, flip=True, prop="clipboard", move=[[2200, GY, "b15:just", 1.6]], **RESEARCHER),
+    ST("pt", 1100, GY, "left", "b10:people", [["happy", "b10:easy"], ["give", "b12:phone"], ["give", "b13:book"], ["give", "b14:write"]],
+       [["smile", "b10:people"], ["neutral", "b12:phone"]], out="b11:sit", exit="cut", **STUDENT),
+    *SEAT("ps", 1100, "b11:sit", "b20", [["idle", "b11:sit"], ["give", "b12:phone"], ["give", "b13:book"], ["give", "b14:write"], ["idle", "b15:just"],
+                                          ["lean", "b16:awake"], ["headDown", "b18:enjoyable"], ["chin", "b19:hard"]],
+          [["smile", "b11:sit"], ["neutral", "b12:phone"], ["o", "b16:awake"], ["tight", "b18:enjoyable"], ["frown", "b19:concentrate"]],
+          frm="none", **STUDENT),
+    I("pb", "box", 1310, 840, 120, "pop", "b12:no", "b15:thoughts"),
+    I("pb1", "phone", 1280, 770, 50, "pop", "b12:phone", "b15:thoughts"),
+    I("pb2", "book", 1320, 770, 55, "pop", "b13:book", "b15:thoughts"),
+    I("pb3", "pen", 1350, 770, 50, "pop", "b14:write", "b15:thoughts"),
+    I("wc", "clock", 1450, 300, 120, "pop", "b11:minutes", "b20", sway=4, period=1.0),
+    T("wct", "6–15 min", 1450, 400, 40, "bottom", "b11:fifteen", "b15", weight=800, color="muted"),
+    TOP("t5", "a simple *experiment*", "b09:let's", "b10"),
     TOP("t6", "alone in a plain *room*", "b11:alone", "b12"),
-    I("x1", "phone", 1080, 420, 90, "pop", "b12:phone", "b16"),
-    K("x1k", 1080, 420, 120, "b12:phone", "b16"),
-    I("x2", "book", 1080, 540, 90, "pop", "b13:book", "b16"),
-    K("x2k", 1080, 540, 120, "b13:book", "b16"),
-    I("x3", "pen", 1080, 660, 90, "pop", "b14:write", "b16"),
-    K("x3k", 1080, 660, 120, "b14:write", "b16"),
     TOP("t7", "no phone, no book, *nothing*", "b12:no", "b15"),
-    I("st", "thought", 1450, 470, 150, "pop", "b15:thoughts", "b23"),
+    I("th", "thought", 1230, 470, 140, "pop", "b15:thoughts", "b20"),
     TOP("t8", "just their *thoughts*", "b15:just", "b16"),
     TOP("t9", "stay seated, stay *awake*", "b16:seat", "b17"),
     TOP("t10", "relaxing… *right*?", "b17:relaxing", "b18"),
     TOP("t11", "not very *enjoyable*", "b18:enjoyable", "b19"),
+    *[I(f"wd{i}", n, 1230 + dx, 470 + dy, 50, "pop", f"b19:{w}", "b20") for i, (n, dx, dy, w) in enumerate(
+        [("phone", -40, -10, "hard"), ("heart", 30, 10, "concentrate"), ("keys", -10, 20, "minds"), ("clock", 40, -20, "wandering")])],
     TOP("t12", "minds kept *wandering*", "b19:wandering", "b20"),
-    I("pp", "people", 1700, 760, 180, "pop", "b21:ages", "b23"),
+    # students, then people of all ages: three people in three rooms, all restless
+    *[e for i, (x, kw, w) in enumerate([(960, STUDENT, "college"), (1340, WOMAN, "ages"), (1720, OLDER, "ages")])
+      for e in [I(f"rf{i}", "roomframe", x, 740, 360, "pop", f"b{20 if i == 0 else 21}:{w}", "b23:home", z=1)]
+      + SEAT(f"r{i}", x, f"b{20 if i == 0 else 21}:{w}", "b23:home",
+             [["chin", f"b{20 if i == 0 else 21}:{w}"], ["headDown", "b22:same"]], [["tight", f"b{20 if i == 0 else 21}:{w}"], ["frown", "b22:same"]],
+             sc=0.6, **kw)],
     TOP("t13", "students… then *all ages*", "b20:college", "b22"),
     TOP("t14", "much the *same*", "b22:same", "b23"),
-    I("hs", "house", 1350, 560, 260, "pop", "b23:home", "b26"),
+    # at home, nobody watching: three people on their sofas, one quietly cheats
+    *[e for i, x in enumerate([1180, 1480, 1780]) for e in SEAT(f"hm{i}", x, "b23:home", "b26",
+        [["idle", "b23:home"]] + ([["give", "b24:cheated"]] if i == 2 else [["chin", "b24:third"]]),
+        [["neutral", "b23:home"]] + ([["grin", "b24:cheated"]] if i == 2 else []), sc=0.6, hip=745,
+        **({"prop": "phone", "look": ["headphones", "short"]} if i == 2 else (WOMAN if i == 1 else STUDENT)))],
     TOP("t15", "at home, nobody *watching*", "b23:home", "b24"),
-    T("ch", "1 in 3 cheated", 1350, 790, 52, "slam", "b24:third", "b26", color="accent", weight=800),
-    I("hp", "phone", 1600, 520, 100, "pop", "b25:phones", "b26"),
-    I("hm", "wave", 1100, 520, 100, "pop", "b25:music", "b26"),
-    TOP("t16", "they checked their *phones*", "b25:checked", "b26"),
+    T("ch", "1 in 3 cheated", 1480, 400, 52, "slam", "b24:third", "b26", color="accent", weight=800),
+    TOP("t16", "phones… *music*", "b25:checked", "b26"),
+    HOST("h4", "b26:have", None, [["lean", "b26:have"], ["shrug", "b26:nothing"]], [["smile", "b26:have"]]),
     TOP("t17", "could *you* just sit?", "b26:have", None),
 ]})
 
-# 2 · the plain room: the button ----------------------------------------------------------------------------
+# 2 · the experiment room: the shock and the button, acted out ------------------------------------------
 scenes.append({"id": "shock", "beats": R(27, 42), "elements": [
-    BG("bg", "bgLab", "b27:here's", "b43"),
-    HOST("h", "b27:here's", "b43",
-         [["lean", "b27:strange"], ["present", "b28:another"], ["embarrassed", "b29:unpleasant"], ["explain", "b30:almost"],
-          ["presentL", "b31:then"], ["point", "b32:pressing"], ["shrug", "b33:nobody"], ["chin", "b34:sit"], ["count", "b35:two"],
-          ["count", "b36:women"], ["chin", "b37:researchers"], ["tiltL", "b38:one"], ["holdHead", "b39:roughly"], ["shrug", "b40:these"],
-          ["chin", "b41:why"], ["explain", "b42:maybe"]],
-         [["smile", "b27:here's"], ["tight", "b29:unpleasant"], ["neutral", "b30:almost"], ["smile", "b33:nobody"], ["o", "b38:ninety"],
-          ["grin", "b39:roughly"], ["neutral", "b41:why"], ["smile", "b42:maybe"]]),
+    BG("bg", "bgPlainRoom", "b27:here's", "b43"),
+    HOST("h", "b27:here's", "b28:another", [["lean", "b27:strange"]], [["smile", "b27:here's"]], move=[[-300, GY, "b27:strange", 1.0]]),
     TOP("t0", "here's where it gets *strange*", "b27:here's", "b28"),
-    CARD("c1", "2014 · WILSON ET AL.", "A mild shock, then 15 minutes alone", "the same study", 1350, 220, "b28:another", "b29"),
-    ST("p", 1250, 760, "bottom", "b28:gave", [["idle", "b28:gave"], ["holdHead", "b29:zap"], ["give", "b30:pay"], ["idle", "b31:left"],
-                                             ["chin", "b33:nobody"], ["point", "b35:pressed"], ["idle", "b36:women"], ["point", "b38:shocked"]],
-       [["neutral", "b28:gave"], ["o", "b29:zap"], ["frown", "b30:pay"], ["neutral", "b31:left"], ["tight", "b35:pressed"], ["o", "b38:shocked"]],
-       out="b41", scale=0.85, sit=True),
-    I("z1", "bolt", 1360, 470, 100, "pop", "b29:zap", "b30", color="accent"),
-    TOP("t1", "like a strong static *zap*", "b29:static", "b30"),
-    BUB("pay", "I'd pay to avoid that.", 1100, 340, 170, "b30:pay", "b31", fontSize=28),
-    I("bt", "button", 1500, 690, 130, "pop", "b31:button", "b41"),
-    I("ck", "clock", 1650, 340, 110, "pop", "b31:fifteen", "b41", sway=4, period=1.0),
-    TOP("t2", "15 minutes, alone, with a *button*", "b31:left", "b32"),
-    TOP("t3", "press it: the same *shock*", "b32:pressing", "b33"),
+    # the researcher gives a mild shock first
+    ST("rs", 1550, GY, "right", "b28:team", [["give", "b28:shock"], ["shrug", "b30:almost"], ["give", "b31:then"], ["wave", "b31:button"]],
+       [["neutral", "b28:team"], ["smile", "b30:almost"]], out="b31:alone", flip=True, prop="clipboard",
+       move=[[2200, GY, "b31:alone", 1.4]], **RESEARCHER),
+    *SEAT("p", 1150, "b28:gave", "b35", [["idle", "b28:gave"], ["holdHead", "b29:zap"], ["give", "b30:pay"], ["idle", "b31:left"],
+                                         ["chin", "b33:nobody"], ["idle", "b34:sit"]],
+          [["neutral", "b28:gave"], ["o", "b29:zap"], ["frown", "b30:pay"], ["neutral", "b31:left"], ["tight", "b33:press"]], **STUDENT),
+    I("sb", "shockbox", 1360, 760, 150, "pop", "b28:shock", "b35"),
+    I("z1", "bolt", 1060, 860, 90, "slam", "b29:zap", "b30", color="accent"),
+    TOP("t1", "a mild electric *shock* first", "b28:mild", "b29"),
+    TOP("t2", "like a strong static *zap*", "b29:static", "b30"),
+    I("my", "money", 1300, 560, 90, "pop", "b30:pay", "b31"),
+    BUB("pay", "I'd pay to never feel that again.", 1050, 360, 200, "b30:pay", "b31", fontSize=26),
+    I("bt", "button", 1380, 640, 110, "pop", "b31:button", "b35"),
+    I("ck", "clock", 1600, 330, 120, "pop", "b31:fifteen", "b35", sway=4, period=1.0),
+    TOP("t3", "15 minutes, alone, with a *button*", "b31:left", "b32"),
+    T("eqz", "= zap", 1380, 520, 44, "pop", "b32:shock", "b35", weight=800, color="accent"),
     TOP("t4", "nobody *had* to press it", "b33:nobody", "b35"),
-    T("m1", "men: 2 in 3", 1500, 470, 56, "slam", "b35:two", "b37", color="accent", weight=800),
-    T("w1", "women: 1 in 4", 1500, 550, 56, "slam", "b36:women", "b37", weight=800),
+    I("th", "thought", 1260, 470, 130, "pop", "b34:think", "b35"),
+    # three men in three rooms: two press; four women: one presses
+    *[e for i, x in enumerate([940, 1320, 1700]) for e in
+      [I(f"mf{i}", "roomframe", x, 740, 360, "pop", "b35:two", "b36", z=1), I(f"mb{i}", "button", x + 110, 800, 70, "pop", "b35:two", "b36", z=4)]
+      + SEAT(f"m{i}", x, "b35:two", "b36", [["idle", "b35:two"]] + ([["point", "b35:pressed"]] if i < 2 else [["chin", "b35:pressed"]]),
+             [["neutral", "b35:two"]] + ([["o", "b35:pressed"]] if i < 2 else [["smile", "b35:once"]]), sc=0.6, look=["short"])
+      + ([I(f"mz{i}", "bolt", x + 60, 640, 70, "slam", "b35:pressed", "b36", color="accent")] if i < 2 else [])],
+    T("men", "2 in 3 men", 1320, 400, 54, "slam", "b35:three", "b36", color="accent", weight=800),
+    *[e for i, x in enumerate([900, 1200, 1500, 1800]) for e in
+      [I(f"wb{i}", "button", x + 90, 810, 60, "pop", "b36:women", "b37", z=4)]
+      + SEAT(f"w{i}", x, "b36:women", "b37", [["idle", "b36:women"]] + ([["point", "b36:four"]] if i == 1 else []),
+             [["neutral", "b36:women"]] + ([["o", "b36:four"]] if i == 1 else []), sc=0.55, **WOMAN)
+      + ([I(f"wz{i}", "bolt", x + 50, 660, 60, "slam", "b36:four", "b37", color="accent")] if i == 1 else [])],
+    T("wom", "1 in 4 women", 1350, 400, 54, "slam", "b36:four", "b37", weight=800),
     TOP("t5", "pressed it at least *once*", "b35:pressed", "b36"),
+    # new sensations? then the man who pressed 190 times
+    *SEAT("one", 1250, "b37:researchers", "b41", [["chin", "b37:wondered"], ["point", "b38:shocked"], ["point", "b39:roughly"], ["give", "b40:pay"]],
+          [["smile", "b37:sensations"], ["o", "b38:shocked"], ["grin", "b39:roughly"], ["frown", "b40:pay"]], look=["short"]),
+    I("obt", "button", 1460, 700, 120, "pop", "b37:researchers", "b41"),
+    I("oz", "bolt", 1150, 560, 110, "pop", "b38:shocked", "b40", color="accent", pulse=1.15, beat=0.25),
     TOP("t6", "drawn to new *sensations*?", "b37:sensations", "b38"),
-    T("n190", "190", 1500, 470, 150, "slam", "b38:ninety", "b41", color="accent", weight=800),
-    I("z2", "bolt", 1360, 470, 100, "pop", "b38:shocked", "b41", color="accent", pulse=1.06, beat=0.3),
+    T("n190", "190", 1650, 470, 150, "slam", "b38:ninety", "b41", color="accent", weight=800),
     TOP("t7", "one man: *190* times", "b38:one", "b39"),
-    T("e5", "≈ one every 5 seconds", 1500, 580, 40, "bottom", "b39:roughly", "b41", weight=800),
-    TOP("t8", "they'd said they'd *pay* to avoid it", "b40:these", "b41"),
-    *CLOUD("q", "b41:why", "b42", "question", size=60),
+    I("swt", "stopwatch", 1650, 650, 110, "pop", "b39:five", "b41"),
+    T("e5", "every 5 seconds", 1650, 760, 40, "bottom", "b39:roughly", "b41", weight=800),
+    BUB("pay2", "I'd pay to never feel that again.", 1000, 360, 200, "b40:said", "b41", fontSize=26),
+    TOP("t8", "…the same people who'd *pay* to avoid it", "b40:these", "b41", size=56),
+    HOST("h2", "b41:so", None, [["chin", "b41:why"], ["shrug", "b42:maybe"], ["explain", "b42:zap"]], [["neutral", "b41:so"], ["smile", "b42:maybe"]]),
     TOP("t9", "pain over your own *thoughts*?", "b41:pain", "b42"),
     I("zz", "bolt", 1250, 540, 160, "pop", "b42:zap", None, color="accent"),
     T("gt", ">", 1400, 540, 90, "pop", "b42:better", None, weight=800),

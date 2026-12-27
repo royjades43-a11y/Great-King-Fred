@@ -131,12 +131,26 @@
     {
      "t": "icon",
      "id": "bg2",
-     "name": "bgLab",
+     "name": "bgPlainRoom",
      "x": 960,
      "y": 560,
      "size": 1920,
      "from": "blur",
      "at": "b09:let's",
+     "out": "b23:home",
+     "color": "muted",
+     "opacity": 0.42,
+     "z": 1
+    },
+    {
+     "t": "icon",
+     "id": "bg3",
+     "name": "bgLiving",
+     "x": 960,
+     "y": 560,
+     "size": 1920,
+     "from": "blur",
+     "at": "b23:home",
      "out": "b27",
      "color": "muted",
      "opacity": 0.42,
@@ -145,13 +159,13 @@
     {
      "t": "stick",
      "id": "h",
-     "x": 400,
+     "x": 700,
      "y": 690,
      "from": "none",
      "at": "b00:you're",
      "poses": [
       [
-       "idle",
+       "armsCrossed",
        "b00:kettle"
       ],
       [
@@ -161,18 +175,71 @@
       [
        "search",
        "b02:hand"
+      ]
+     ],
+     "mouth": [
+      [
+       "neutral",
+       "b00:you're"
       ],
       [
-       "shrug",
+       "tight",
+       "b01:minutes"
+      ]
+     ],
+     "out": "b02:reaching",
+     "exit": "cut"
+    },
+    {
+     "t": "stick",
+     "id": "h2",
+     "x": 700,
+     "y": 690,
+     "from": "none",
+     "at": "b02:reaching",
+     "poses": [
+      [
+       "count",
+       "b02:reaching"
+      ],
+      [
+       "count",
        "b03:weren't"
       ],
       [
-       "embarrassed",
+       "shrug",
        "b04:stand"
+      ]
+     ],
+     "mouth": [
+      [
+       "neutral",
+       "b02:reaching"
       ],
       [
+       "o",
+       "b03:message"
+      ],
+      [
+       "grin",
+       "b04:stand"
+      ]
+     ],
+     "out": "b05",
+     "exit": "cut",
+     "prop": "phone"
+    },
+    {
+     "t": "stick",
+     "id": "h3",
+     "x": 700,
+     "y": 690,
+     "from": "none",
+     "at": "b05",
+     "poses": [
+      [
        "happy",
-       "b05:if"
+       "b05:sounds"
       ],
       [
        "present",
@@ -185,144 +252,30 @@
       [
        "present",
        "b08:by"
-      ],
-      [
-       "presentL",
-       "b09:let's"
-      ],
-      [
-       "explain",
-       "b10:in"
-      ],
-      [
-       "explainR",
-       "b11:sit"
-      ],
-      [
-       "count",
-       "b12:no"
-      ],
-      [
-       "count",
-       "b13:no"
-      ],
-      [
-       "count",
-       "b14:nothing"
-      ],
-      [
-       "chin",
-       "b15:just"
-      ],
-      [
-       "explain",
-       "b16:asked"
-      ],
-      [
-       "happy",
-       "b17:relaxing"
-      ],
-      [
-       "shrug",
-       "b18:most"
-      ],
-      [
-       "explain",
-       "b19:many"
-      ],
-      [
-       "presentL",
-       "b20:researchers"
-      ],
-      [
-       "present",
-       "b21:ages"
-      ],
-      [
-       "shrug",
-       "b22:same"
-      ],
-      [
-       "explainR",
-       "b23:home"
-      ],
-      [
-       "embarrassed",
-       "b24:cheated"
-      ],
-      [
-       "handsHips",
-       "b25:checked"
-      ],
-      [
-       "lean",
-       "b26:have"
       ]
      ],
      "mouth": [
       [
-       "neutral",
-       "b00:you're"
-      ],
-      [
-       "neutral",
-       "b01:two"
-      ],
-      [
-       "o",
-       "b02:hand"
-      ],
-      [
        "smile",
-       "b03:weren't"
+       "b05"
       ],
       [
        "grin",
-       "b04:stand"
+       "b07:shock"
       ],
       [
        "smile",
-       "b05:if"
-      ],
-      [
-       "smile",
-       "b09:let's"
-      ],
-      [
-       "grin",
-       "b17:relaxing"
-      ],
-      [
-       "neutral",
-       "b18:most"
-      ],
-      [
-       "smile",
-       "b20:researchers"
-      ],
-      [
-       "grin",
-       "b24:cheated"
-      ],
-      [
-       "smile",
-       "b26:have"
+       "b08:by"
       ]
      ],
-     "out": "b27",
+     "out": "b09:let's",
      "talk": false,
      "move": [
       [
-       700,
-       690,
-       "b00:kettle",
-       0.1
-      ],
-      [
        400,
        690,
-       "b05:if",
-       1.2
+       "b05:sounds",
+       1.0
       ]
      ]
     },
@@ -331,11 +284,63 @@
      "id": "kt",
      "name": "kettle",
      "x": 1000,
-     "y": 610,
+     "y": 640,
      "size": 190,
      "from": "pop",
      "at": "b00:kettle",
      "out": "b05"
+    },
+    {
+     "t": "icon",
+     "id": "ck",
+     "name": "clock",
+     "x": 1300,
+     "y": 330,
+     "size": 130,
+     "from": "pop",
+     "at": "b01:two",
+     "out": "b05",
+     "sway": 4,
+     "period": 1.0
+    },
+    {
+     "t": "text",
+     "id": "ckt",
+     "text": "2:00",
+     "x": 1300,
+     "y": 450,
+     "size": 46,
+     "from": "bottom",
+     "at": "b01:minutes",
+     "out": "b02:thirty",
+     "weight": 800,
+     "color": "muted"
+    },
+    {
+     "t": "text",
+     "id": "ck30",
+     "text": "0:30",
+     "x": 1300,
+     "y": 450,
+     "size": 46,
+     "from": "slam",
+     "at": "b02:thirty",
+     "out": "b05",
+     "weight": 800,
+     "color": "accent"
+    },
+    {
+     "t": "text",
+     "id": "nm",
+     "text": "no new messages",
+     "x": 860,
+     "y": 430,
+     "size": 34,
+     "from": "pop",
+     "at": "b03:message",
+     "out": "b05",
+     "color": "muted",
+     "weight": 600
     },
     {
      "t": "text",
@@ -346,72 +351,12 @@
      "size": 64,
      "from": "top",
      "at": "b00:waiting",
-     "out": "b01"
-    },
-    {
-     "t": "icon",
-     "id": "sw",
-     "name": "stopwatch",
-     "x": 1300,
-     "y": 520,
-     "size": 150,
-     "from": "pop",
-     "at": "b01:two",
-     "out": "b03"
-    },
-    {
-     "t": "text",
-     "id": "swt",
-     "text": "2:00",
-     "x": 1300,
-     "y": 700,
-     "size": 60,
-     "from": "bottom",
-     "at": "b01:minutes",
-     "out": "b02:thirty",
-     "weight": 800
+     "out": "b02"
     },
     {
      "t": "text",
      "id": "t1",
-     "text": "about two *minutes*",
-     "x": 960,
-     "y": 170,
-     "size": 64,
-     "from": "top",
-     "at": "b01:two",
-     "out": "b02"
-    },
-    {
-     "t": "icon",
-     "id": "ph",
-     "name": "phone",
-     "x": 900,
-     "y": 470,
-     "size": 130,
-     "from": "pop",
-     "at": "b02:reaching",
-     "out": "b05",
-     "sway": 6,
-     "period": 0.5
-    },
-    {
-     "t": "text",
-     "id": "s30",
-     "text": "0:30",
-     "x": 1300,
-     "y": 700,
-     "size": 60,
-     "from": "slam",
-     "at": "b02:thirty",
-     "out": "b03",
-     "color": "accent",
-     "weight": 800
-    },
-    {
-     "t": "text",
-     "id": "t2",
-     "text": "…your hand reaches for your *phone*",
+     "text": "…and the hand goes for the *phone*",
      "x": 960,
      "y": 170,
      "size": 64,
@@ -421,7 +366,7 @@
     },
     {
      "t": "text",
-     "id": "t3",
+     "id": "t2",
      "text": "no message… just *nothing* to do",
      "x": 960,
      "y": 170,
@@ -432,7 +377,7 @@
     },
     {
      "t": "text",
-     "id": "t4",
+     "id": "t3",
      "text": "you're not *alone*",
      "x": 960,
      "y": 170,
@@ -443,77 +388,123 @@
     },
     {
      "t": "icon",
-     "id": "p1",
-     "name": "thought",
+     "id": "pv1ch",
+     "name": "chair",
+     "x": 1055.2941176470588,
+     "y": 832.8684210526316,
+     "size": 202.6315789473684,
+     "from": "pop",
+     "at": "b06:sitting",
+     "out": "b09",
+     "z": 2
+    },
+    {
+     "t": "stick",
+     "id": "pv1",
      "x": 1060,
-     "y": 560,
-     "size": 200,
+     "y": 823.0,
+     "from": "bottom",
+     "at": "b06:sitting",
+     "poses": [
+      [
+       "chin",
+       "b06:sitting"
+      ]
+     ],
+     "mouth": [
+      [
+       "frown",
+       "b06:hard"
+      ]
+     ],
+     "out": "b09",
+     "scale": 0.5,
+     "sit": true,
+     "z": 3
+    },
+    {
+     "t": "icon",
+     "id": "pv1t",
+     "name": "thought",
+     "x": 1130,
+     "y": 520,
+     "size": 110,
      "from": "pop",
      "at": "b06:thoughts",
      "out": "b09"
     },
     {
-     "t": "text",
-     "id": "p1t",
-     "text": "your thoughts",
-     "x": 1060,
-     "y": 760,
-     "size": 38,
-     "from": "bottom",
-     "at": "b06:thoughts",
-     "out": "b09",
-     "color": "muted"
+     "t": "icon",
+     "id": "pv2",
+     "name": "button",
+     "x": 1390,
+     "y": 700,
+     "size": 150,
+     "from": "pop",
+     "at": "b07:electric",
+     "out": "b09"
     },
     {
      "t": "icon",
-     "id": "p2",
+     "id": "pv2b",
      "name": "bolt",
-     "x": 1390,
+     "x": 1440,
      "y": 560,
-     "size": 180,
+     "size": 110,
      "from": "pop",
-     "at": "b07:electric",
+     "at": "b07:shock",
      "out": "b09",
      "color": "accent"
     },
     {
-     "t": "text",
-     "id": "p2t",
-     "text": "the shock",
-     "x": 1390,
-     "y": 760,
-     "size": 38,
+     "t": "stick",
+     "id": "pv3",
+     "x": 1720,
+     "y": 690,
      "from": "bottom",
-     "at": "b07:electric",
+     "at": "b08:boredom",
+     "poses": [
+      [
+       "give",
+       "b08:boredom"
+      ]
+     ],
+     "mouth": [
+      [
+       "smile",
+       "b08:best"
+      ]
+     ],
      "out": "b09",
-     "color": "muted"
+     "scale": 0.5
     },
     {
      "t": "icon",
-     "id": "p3",
-     "name": "bulb",
-     "x": 1700,
-     "y": 560,
-     "size": 180,
+     "id": "pv3s",
+     "name": "sink",
+     "x": 1790,
+     "y": 760,
+     "size": 150,
      "from": "pop",
      "at": "b08:boredom",
      "out": "b09"
     },
     {
-     "t": "text",
-     "id": "p3t",
-     "text": "good boredom",
-     "x": 1700,
-     "y": 760,
-     "size": 38,
-     "from": "bottom",
-     "at": "b08:boredom",
+     "t": "icon",
+     "id": "pv3b",
+     "name": "bulb",
+     "x": 1720,
+     "y": 560,
+     "size": 90,
+     "from": "pop",
+     "at": "b08:brain",
      "out": "b09",
-     "color": "muted"
+     "pulse": 1.08,
+     "beat": 0.9
     },
     {
      "t": "text",
-     "id": "t5",
+     "id": "t4",
      "text": "in this video",
      "x": 960,
      "y": 170,
@@ -524,23 +515,122 @@
      "color": "muted"
     },
     {
-     "t": "card",
-     "id": "c1",
-     "kicker": "2014 · WILSON ET AL.",
-     "text": "Just sit, and think",
-     "sub": "psychologists",
-     "x": 1350,
-     "y": 220,
-     "from": "top",
+     "t": "stick",
+     "id": "rs",
+     "x": 1500,
+     "y": 690,
+     "from": "right",
      "at": "b10:twenty",
-     "out": "b11"
+     "poses": [
+      [
+       "give",
+       "b10:asked"
+      ],
+      [
+       "present",
+       "b11:sit"
+      ],
+      [
+       "give",
+       "b12:phone"
+      ],
+      [
+       "give",
+       "b13:book"
+      ],
+      [
+       "give",
+       "b14:write"
+      ],
+      [
+       "wave",
+       "b15:just"
+      ]
+     ],
+     "mouth": [
+      [
+       "smile",
+       "b10:twenty"
+      ]
+     ],
+     "out": "b15:thoughts",
+     "exit": null,
+     "flip": true,
+     "prop": "clipboard",
+     "move": [
+      [
+       2200,
+       690,
+       "b15:just",
+       1.6
+      ]
+     ],
+     "look": [
+      "labcoat",
+      "glasses",
+      "short"
+     ]
     },
     {
      "t": "stick",
-     "id": "sit",
-     "x": 1350,
-     "y": 760,
-     "from": "bottom",
+     "id": "pt",
+     "x": 1100,
+     "y": 690,
+     "from": "left",
+     "at": "b10:people",
+     "poses": [
+      [
+       "happy",
+       "b10:easy"
+      ],
+      [
+       "give",
+       "b12:phone"
+      ],
+      [
+       "give",
+       "b13:book"
+      ],
+      [
+       "give",
+       "b14:write"
+      ]
+     ],
+     "mouth": [
+      [
+       "smile",
+       "b10:people"
+      ],
+      [
+       "neutral",
+       "b12:phone"
+      ]
+     ],
+     "out": "b11:sit",
+     "exit": "cut",
+     "look": [
+      "backpack",
+      "short"
+     ]
+    },
+    {
+     "t": "icon",
+     "id": "psch",
+     "name": "chair",
+     "x": 1092.0,
+     "y": 783.7578947368421,
+     "size": 316.84210526315786,
+     "from": "pop",
+     "at": "b11:sit",
+     "out": "b20",
+     "z": 2
+    },
+    {
+     "t": "stick",
+     "id": "ps",
+     "x": 1100,
+     "y": 765.6,
+     "from": "none",
      "at": "b11:sit",
      "poses": [
       [
@@ -548,8 +638,28 @@
        "b11:sit"
       ],
       [
+       "give",
+       "b12:phone"
+      ],
+      [
+       "give",
+       "b13:book"
+      ],
+      [
+       "give",
+       "b14:write"
+      ],
+      [
+       "idle",
+       "b15:just"
+      ],
+      [
+       "lean",
+       "b16:awake"
+      ],
+      [
        "headDown",
-       "b18:most"
+       "b18:enjoyable"
       ],
       [
        "chin",
@@ -558,47 +668,115 @@
      ],
      "mouth": [
       [
-       "neutral",
+       "smile",
        "b11:sit"
       ],
       [
+       "neutral",
+       "b12:phone"
+      ],
+      [
+       "o",
+       "b16:awake"
+      ],
+      [
        "tight",
-       "b18:most"
+       "b18:enjoyable"
       ],
       [
        "frown",
        "b19:concentrate"
       ]
      ],
-     "out": "b23",
+     "out": "b20",
      "scale": 0.85,
-     "sit": true
+     "sit": true,
+     "z": 3,
+     "look": [
+      "backpack",
+      "short"
+     ]
     },
     {
      "t": "icon",
-     "id": "rc",
+     "id": "pb",
+     "name": "box",
+     "x": 1310,
+     "y": 840,
+     "size": 120,
+     "from": "pop",
+     "at": "b12:no",
+     "out": "b15:thoughts"
+    },
+    {
+     "t": "icon",
+     "id": "pb1",
+     "name": "phone",
+     "x": 1280,
+     "y": 770,
+     "size": 50,
+     "from": "pop",
+     "at": "b12:phone",
+     "out": "b15:thoughts"
+    },
+    {
+     "t": "icon",
+     "id": "pb2",
+     "name": "book",
+     "x": 1320,
+     "y": 770,
+     "size": 55,
+     "from": "pop",
+     "at": "b13:book",
+     "out": "b15:thoughts"
+    },
+    {
+     "t": "icon",
+     "id": "pb3",
+     "name": "pen",
+     "x": 1350,
+     "y": 770,
+     "size": 50,
+     "from": "pop",
+     "at": "b14:write",
+     "out": "b15:thoughts"
+    },
+    {
+     "t": "icon",
+     "id": "wc",
      "name": "clock",
-     "x": 1600,
-     "y": 330,
-     "size": 110,
+     "x": 1450,
+     "y": 300,
+     "size": 120,
      "from": "pop",
      "at": "b11:minutes",
-     "out": "b23",
+     "out": "b20",
      "sway": 4,
      "period": 1.0
     },
     {
      "t": "text",
-     "id": "rct",
+     "id": "wct",
      "text": "6–15 min",
-     "x": 1600,
-     "y": 440,
+     "x": 1450,
+     "y": 400,
      "size": 40,
      "from": "bottom",
      "at": "b11:fifteen",
-     "out": "b15:thoughts",
+     "out": "b15",
      "weight": 800,
      "color": "muted"
+    },
+    {
+     "t": "text",
+     "id": "t5",
+     "text": "a simple *experiment*",
+     "x": 960,
+     "y": 170,
+     "size": 64,
+     "from": "top",
+     "at": "b09:let's",
+     "out": "b10"
     },
     {
      "t": "text",
@@ -610,66 +788,6 @@
      "from": "top",
      "at": "b11:alone",
      "out": "b12"
-    },
-    {
-     "t": "icon",
-     "id": "x1",
-     "name": "phone",
-     "x": 1080,
-     "y": 420,
-     "size": 90,
-     "from": "pop",
-     "at": "b12:phone",
-     "out": "b16"
-    },
-    {
-     "t": "strike",
-     "id": "x1k",
-     "x": 1080,
-     "y": 420,
-     "w": 120,
-     "at": "b12:phone",
-     "out": "b16"
-    },
-    {
-     "t": "icon",
-     "id": "x2",
-     "name": "book",
-     "x": 1080,
-     "y": 540,
-     "size": 90,
-     "from": "pop",
-     "at": "b13:book",
-     "out": "b16"
-    },
-    {
-     "t": "strike",
-     "id": "x2k",
-     "x": 1080,
-     "y": 540,
-     "w": 120,
-     "at": "b13:book",
-     "out": "b16"
-    },
-    {
-     "t": "icon",
-     "id": "x3",
-     "name": "pen",
-     "x": 1080,
-     "y": 660,
-     "size": 90,
-     "from": "pop",
-     "at": "b14:write",
-     "out": "b16"
-    },
-    {
-     "t": "strike",
-     "id": "x3k",
-     "x": 1080,
-     "y": 660,
-     "w": 120,
-     "at": "b14:write",
-     "out": "b16"
     },
     {
      "t": "text",
@@ -684,14 +802,14 @@
     },
     {
      "t": "icon",
-     "id": "st",
+     "id": "th",
      "name": "thought",
-     "x": 1450,
+     "x": 1230,
      "y": 470,
-     "size": 150,
+     "size": 140,
      "from": "pop",
      "at": "b15:thoughts",
-     "out": "b23"
+     "out": "b20"
     },
     {
      "t": "text",
@@ -738,6 +856,50 @@
      "out": "b19"
     },
     {
+     "t": "icon",
+     "id": "wd0",
+     "name": "phone",
+     "x": 1190,
+     "y": 460,
+     "size": 50,
+     "from": "pop",
+     "at": "b19:hard",
+     "out": "b20"
+    },
+    {
+     "t": "icon",
+     "id": "wd1",
+     "name": "heart",
+     "x": 1260,
+     "y": 480,
+     "size": 50,
+     "from": "pop",
+     "at": "b19:concentrate",
+     "out": "b20"
+    },
+    {
+     "t": "icon",
+     "id": "wd2",
+     "name": "keys",
+     "x": 1220,
+     "y": 490,
+     "size": 50,
+     "from": "pop",
+     "at": "b19:minds",
+     "out": "b20"
+    },
+    {
+     "t": "icon",
+     "id": "wd3",
+     "name": "clock",
+     "x": 1270,
+     "y": 450,
+     "size": 50,
+     "from": "pop",
+     "at": "b19:wandering",
+     "out": "b20"
+    },
+    {
      "t": "text",
      "id": "t12",
      "text": "minds kept *wandering*",
@@ -750,14 +912,184 @@
     },
     {
      "t": "icon",
-     "id": "pp",
-     "name": "people",
-     "x": 1700,
-     "y": 760,
-     "size": 180,
+     "id": "rf0",
+     "name": "roomframe",
+     "x": 960,
+     "y": 740,
+     "size": 360,
+     "from": "pop",
+     "at": "b20:college",
+     "out": "b23:home",
+     "z": 1
+    },
+    {
+     "t": "icon",
+     "id": "r0ch",
+     "name": "chair",
+     "x": 954.3529411764706,
+     "y": 818.8368421052631,
+     "size": 235.2631578947368,
+     "from": "pop",
+     "at": "b20:college",
+     "out": "b23:home",
+     "z": 2
+    },
+    {
+     "t": "stick",
+     "id": "r0",
+     "x": 960,
+     "y": 806.6,
+     "from": "bottom",
+     "at": "b20:college",
+     "poses": [
+      [
+       "chin",
+       "b20:college"
+      ],
+      [
+       "headDown",
+       "b22:same"
+      ]
+     ],
+     "mouth": [
+      [
+       "tight",
+       "b20:college"
+      ],
+      [
+       "frown",
+       "b22:same"
+      ]
+     ],
+     "out": "b23:home",
+     "scale": 0.6,
+     "sit": true,
+     "z": 3,
+     "look": [
+      "backpack",
+      "short"
+     ]
+    },
+    {
+     "t": "icon",
+     "id": "rf1",
+     "name": "roomframe",
+     "x": 1340,
+     "y": 740,
+     "size": 360,
      "from": "pop",
      "at": "b21:ages",
-     "out": "b23"
+     "out": "b23:home",
+     "z": 1
+    },
+    {
+     "t": "icon",
+     "id": "r1ch",
+     "name": "chair",
+     "x": 1334.3529411764705,
+     "y": 818.8368421052631,
+     "size": 235.2631578947368,
+     "from": "pop",
+     "at": "b21:ages",
+     "out": "b23:home",
+     "z": 2
+    },
+    {
+     "t": "stick",
+     "id": "r1",
+     "x": 1340,
+     "y": 806.6,
+     "from": "bottom",
+     "at": "b21:ages",
+     "poses": [
+      [
+       "chin",
+       "b21:ages"
+      ],
+      [
+       "headDown",
+       "b22:same"
+      ]
+     ],
+     "mouth": [
+      [
+       "tight",
+       "b21:ages"
+      ],
+      [
+       "frown",
+       "b22:same"
+      ]
+     ],
+     "out": "b23:home",
+     "scale": 0.6,
+     "sit": true,
+     "z": 3,
+     "look": [
+      "long",
+      "dress"
+     ]
+    },
+    {
+     "t": "icon",
+     "id": "rf2",
+     "name": "roomframe",
+     "x": 1720,
+     "y": 740,
+     "size": 360,
+     "from": "pop",
+     "at": "b21:ages",
+     "out": "b23:home",
+     "z": 1
+    },
+    {
+     "t": "icon",
+     "id": "r2ch",
+     "name": "chair",
+     "x": 1714.3529411764705,
+     "y": 818.8368421052631,
+     "size": 235.2631578947368,
+     "from": "pop",
+     "at": "b21:ages",
+     "out": "b23:home",
+     "z": 2
+    },
+    {
+     "t": "stick",
+     "id": "r2",
+     "x": 1720,
+     "y": 806.6,
+     "from": "bottom",
+     "at": "b21:ages",
+     "poses": [
+      [
+       "chin",
+       "b21:ages"
+      ],
+      [
+       "headDown",
+       "b22:same"
+      ]
+     ],
+     "mouth": [
+      [
+       "tight",
+       "b21:ages"
+      ],
+      [
+       "frown",
+       "b22:same"
+      ]
+     ],
+     "out": "b23:home",
+     "scale": 0.6,
+     "sit": true,
+     "z": 3,
+     "look": [
+      "grey",
+      "glasses",
+      "coat"
+     ]
     },
     {
      "t": "text",
@@ -782,15 +1114,105 @@
      "out": "b23"
     },
     {
-     "t": "icon",
-     "id": "hs",
-     "name": "house",
-     "x": 1350,
-     "y": 560,
-     "size": 260,
-     "from": "pop",
+     "t": "stick",
+     "id": "hm0",
+     "x": 1180,
+     "y": 721.0,
+     "from": "bottom",
      "at": "b23:home",
-     "out": "b26"
+     "poses": [
+      [
+       "idle",
+       "b23:home"
+      ],
+      [
+       "chin",
+       "b24:third"
+      ]
+     ],
+     "mouth": [
+      [
+       "neutral",
+       "b23:home"
+      ]
+     ],
+     "out": "b26",
+     "scale": 0.6,
+     "sit": true,
+     "z": 3,
+     "look": [
+      "backpack",
+      "short"
+     ]
+    },
+    {
+     "t": "stick",
+     "id": "hm1",
+     "x": 1480,
+     "y": 721.0,
+     "from": "bottom",
+     "at": "b23:home",
+     "poses": [
+      [
+       "idle",
+       "b23:home"
+      ],
+      [
+       "chin",
+       "b24:third"
+      ]
+     ],
+     "mouth": [
+      [
+       "neutral",
+       "b23:home"
+      ]
+     ],
+     "out": "b26",
+     "scale": 0.6,
+     "sit": true,
+     "z": 3,
+     "look": [
+      "long",
+      "dress"
+     ]
+    },
+    {
+     "t": "stick",
+     "id": "hm2",
+     "x": 1780,
+     "y": 721.0,
+     "from": "bottom",
+     "at": "b23:home",
+     "poses": [
+      [
+       "idle",
+       "b23:home"
+      ],
+      [
+       "give",
+       "b24:cheated"
+      ]
+     ],
+     "mouth": [
+      [
+       "neutral",
+       "b23:home"
+      ],
+      [
+       "grin",
+       "b24:cheated"
+      ]
+     ],
+     "out": "b26",
+     "scale": 0.6,
+     "sit": true,
+     "z": 3,
+     "prop": "phone",
+     "look": [
+      "headphones",
+      "short"
+     ]
     },
     {
      "t": "text",
@@ -807,8 +1229,8 @@
      "t": "text",
      "id": "ch",
      "text": "1 in 3 cheated",
-     "x": 1350,
-     "y": 790,
+     "x": 1480,
+     "y": 400,
      "size": 52,
      "from": "slam",
      "at": "b24:third",
@@ -817,37 +1239,40 @@
      "weight": 800
     },
     {
-     "t": "icon",
-     "id": "hp",
-     "name": "phone",
-     "x": 1600,
-     "y": 520,
-     "size": 100,
-     "from": "pop",
-     "at": "b25:phones",
-     "out": "b26"
-    },
-    {
-     "t": "icon",
-     "id": "hm",
-     "name": "wave",
-     "x": 1100,
-     "y": 520,
-     "size": 100,
-     "from": "pop",
-     "at": "b25:music",
-     "out": "b26"
-    },
-    {
      "t": "text",
      "id": "t16",
-     "text": "they checked their *phones*",
+     "text": "phones… *music*",
      "x": 960,
      "y": 170,
      "size": 64,
      "from": "top",
      "at": "b25:checked",
      "out": "b26"
+    },
+    {
+     "t": "stick",
+     "id": "h4",
+     "x": 400,
+     "y": 690,
+     "from": "left",
+     "at": "b26:have",
+     "poses": [
+      [
+       "lean",
+       "b26:have"
+      ],
+      [
+       "shrug",
+       "b26:nothing"
+      ]
+     ],
+     "mouth": [
+      [
+       "smile",
+       "b26:have"
+      ]
+     ],
+     "talk": false
     },
     {
      "t": "text",
@@ -933,7 +1358,7 @@
     {
      "t": "icon",
      "id": "bg",
-     "name": "bgLab",
+     "name": "bgPlainRoom",
      "x": 960,
      "y": 560,
      "size": 1920,
@@ -955,104 +1380,24 @@
       [
        "lean",
        "b27:strange"
-      ],
-      [
-       "present",
-       "b28:another"
-      ],
-      [
-       "embarrassed",
-       "b29:unpleasant"
-      ],
-      [
-       "explain",
-       "b30:almost"
-      ],
-      [
-       "presentL",
-       "b31:then"
-      ],
-      [
-       "point",
-       "b32:pressing"
-      ],
-      [
-       "shrug",
-       "b33:nobody"
-      ],
-      [
-       "chin",
-       "b34:sit"
-      ],
-      [
-       "count",
-       "b35:two"
-      ],
-      [
-       "count",
-       "b36:women"
-      ],
-      [
-       "chin",
-       "b37:researchers"
-      ],
-      [
-       "tiltL",
-       "b38:one"
-      ],
-      [
-       "holdHead",
-       "b39:roughly"
-      ],
-      [
-       "shrug",
-       "b40:these"
-      ],
-      [
-       "chin",
-       "b41:why"
-      ],
-      [
-       "explain",
-       "b42:maybe"
       ]
      ],
      "mouth": [
       [
        "smile",
        "b27:here's"
-      ],
-      [
-       "tight",
-       "b29:unpleasant"
-      ],
-      [
-       "neutral",
-       "b30:almost"
-      ],
-      [
-       "smile",
-       "b33:nobody"
-      ],
-      [
-       "o",
-       "b38:ninety"
-      ],
-      [
-       "grin",
-       "b39:roughly"
-      ],
-      [
-       "neutral",
-       "b41:why"
-      ],
-      [
-       "smile",
-       "b42:maybe"
       ]
      ],
-     "out": "b43",
-     "talk": false
+     "out": "b28:another",
+     "talk": false,
+     "move": [
+      [
+       -300,
+       690,
+       "b27:strange",
+       1.0
+      ]
+     ]
     },
     {
      "t": "text",
@@ -1066,22 +1411,74 @@
      "out": "b28"
     },
     {
-     "t": "card",
-     "id": "c1",
-     "kicker": "2014 · WILSON ET AL.",
-     "text": "A mild shock, then 15 minutes alone",
-     "sub": "the same study",
-     "x": 1350,
-     "y": 220,
-     "from": "top",
-     "at": "b28:another",
-     "out": "b29"
+     "t": "stick",
+     "id": "rs",
+     "x": 1550,
+     "y": 690,
+     "from": "right",
+     "at": "b28:team",
+     "poses": [
+      [
+       "give",
+       "b28:shock"
+      ],
+      [
+       "shrug",
+       "b30:almost"
+      ],
+      [
+       "give",
+       "b31:then"
+      ],
+      [
+       "wave",
+       "b31:button"
+      ]
+     ],
+     "mouth": [
+      [
+       "neutral",
+       "b28:team"
+      ],
+      [
+       "smile",
+       "b30:almost"
+      ]
+     ],
+     "out": "b31:alone",
+     "flip": true,
+     "prop": "clipboard",
+     "move": [
+      [
+       2200,
+       690,
+       "b31:alone",
+       1.4
+      ]
+     ],
+     "look": [
+      "labcoat",
+      "glasses",
+      "short"
+     ]
+    },
+    {
+     "t": "icon",
+     "id": "pch",
+     "name": "chair",
+     "x": 1142.0,
+     "y": 783.7578947368421,
+     "size": 316.84210526315786,
+     "from": "pop",
+     "at": "b28:gave",
+     "out": "b35",
+     "z": 2
     },
     {
      "t": "stick",
      "id": "p",
-     "x": 1250,
-     "y": 760,
+     "x": 1150,
+     "y": 765.6,
      "from": "bottom",
      "at": "b28:gave",
      "poses": [
@@ -1106,16 +1503,8 @@
        "b33:nobody"
       ],
       [
-       "point",
-       "b35:pressed"
-      ],
-      [
        "idle",
-       "b36:women"
-      ],
-      [
-       "point",
-       "b38:shocked"
+       "b34:sit"
       ]
      ],
      "mouth": [
@@ -1137,25 +1526,37 @@
       ],
       [
        "tight",
-       "b35:pressed"
-      ],
-      [
-       "o",
-       "b38:shocked"
+       "b33:press"
       ]
      ],
-     "out": "b41",
+     "out": "b35",
      "scale": 0.85,
-     "sit": true
+     "sit": true,
+     "z": 3,
+     "look": [
+      "backpack",
+      "short"
+     ]
+    },
+    {
+     "t": "icon",
+     "id": "sb",
+     "name": "shockbox",
+     "x": 1360,
+     "y": 760,
+     "size": 150,
+     "from": "pop",
+     "at": "b28:shock",
+     "out": "b35"
     },
     {
      "t": "icon",
      "id": "z1",
      "name": "bolt",
-     "x": 1360,
-     "y": 470,
-     "size": 100,
-     "from": "pop",
+     "x": 1060,
+     "y": 860,
+     "size": 90,
+     "from": "slam",
      "at": "b29:zap",
      "out": "b30",
      "color": "accent"
@@ -1163,6 +1564,17 @@
     {
      "t": "text",
      "id": "t1",
+     "text": "a mild electric *shock* first",
+     "x": 960,
+     "y": 170,
+     "size": 64,
+     "from": "top",
+     "at": "b28:mild",
+     "out": "b29"
+    },
+    {
+     "t": "text",
+     "id": "t2",
      "text": "like a strong static *zap*",
      "x": 960,
      "y": 170,
@@ -1172,44 +1584,55 @@
      "out": "b30"
     },
     {
-     "t": "bubble",
-     "id": "pay",
-     "text": "I'd pay to avoid that.",
-     "x": 1100,
-     "y": 340,
-     "size": 170,
+     "t": "icon",
+     "id": "my",
+     "name": "money",
+     "x": 1300,
+     "y": 560,
+     "size": 90,
      "from": "pop",
      "at": "b30:pay",
-     "fontSize": 28,
+     "out": "b31"
+    },
+    {
+     "t": "bubble",
+     "id": "pay",
+     "text": "I'd pay to never feel that again.",
+     "x": 1050,
+     "y": 360,
+     "size": 200,
+     "from": "pop",
+     "at": "b30:pay",
+     "fontSize": 26,
      "out": "b31"
     },
     {
      "t": "icon",
      "id": "bt",
      "name": "button",
-     "x": 1500,
-     "y": 690,
-     "size": 130,
+     "x": 1380,
+     "y": 640,
+     "size": 110,
      "from": "pop",
      "at": "b31:button",
-     "out": "b41"
+     "out": "b35"
     },
     {
      "t": "icon",
      "id": "ck",
      "name": "clock",
-     "x": 1650,
-     "y": 340,
-     "size": 110,
+     "x": 1600,
+     "y": 330,
+     "size": 120,
      "from": "pop",
      "at": "b31:fifteen",
-     "out": "b41",
+     "out": "b35",
      "sway": 4,
      "period": 1.0
     },
     {
      "t": "text",
-     "id": "t2",
+     "id": "t3",
      "text": "15 minutes, alone, with a *button*",
      "x": 960,
      "y": 170,
@@ -1220,14 +1643,16 @@
     },
     {
      "t": "text",
-     "id": "t3",
-     "text": "press it: the same *shock*",
-     "x": 960,
-     "y": 170,
-     "size": 64,
-     "from": "top",
-     "at": "b32:pressing",
-     "out": "b33"
+     "id": "eqz",
+     "text": "= zap",
+     "x": 1380,
+     "y": 520,
+     "size": 44,
+     "from": "pop",
+     "at": "b32:shock",
+     "out": "b35",
+     "weight": 800,
+     "color": "accent"
     },
     {
      "t": "text",
@@ -1241,27 +1666,503 @@
      "out": "b35"
     },
     {
-     "t": "text",
-     "id": "m1",
-     "text": "men: 2 in 3",
-     "x": 1500,
+     "t": "icon",
+     "id": "th",
+     "name": "thought",
+     "x": 1260,
      "y": 470,
-     "size": 56,
-     "from": "slam",
+     "size": 130,
+     "from": "pop",
+     "at": "b34:think",
+     "out": "b35"
+    },
+    {
+     "t": "icon",
+     "id": "mf0",
+     "name": "roomframe",
+     "x": 940,
+     "y": 740,
+     "size": 360,
+     "from": "pop",
      "at": "b35:two",
-     "out": "b37",
+     "out": "b36",
+     "z": 1
+    },
+    {
+     "t": "icon",
+     "id": "mb0",
+     "name": "button",
+     "x": 1050,
+     "y": 800,
+     "size": 70,
+     "from": "pop",
+     "at": "b35:two",
+     "out": "b36",
+     "z": 4
+    },
+    {
+     "t": "icon",
+     "id": "m0ch",
+     "name": "chair",
+     "x": 934.3529411764706,
+     "y": 818.8368421052631,
+     "size": 235.2631578947368,
+     "from": "pop",
+     "at": "b35:two",
+     "out": "b36",
+     "z": 2
+    },
+    {
+     "t": "stick",
+     "id": "m0",
+     "x": 940,
+     "y": 806.6,
+     "from": "bottom",
+     "at": "b35:two",
+     "poses": [
+      [
+       "idle",
+       "b35:two"
+      ],
+      [
+       "point",
+       "b35:pressed"
+      ]
+     ],
+     "mouth": [
+      [
+       "neutral",
+       "b35:two"
+      ],
+      [
+       "o",
+       "b35:pressed"
+      ]
+     ],
+     "out": "b36",
+     "scale": 0.6,
+     "sit": true,
+     "z": 3,
+     "look": [
+      "short"
+     ]
+    },
+    {
+     "t": "icon",
+     "id": "mz0",
+     "name": "bolt",
+     "x": 1000,
+     "y": 640,
+     "size": 70,
+     "from": "slam",
+     "at": "b35:pressed",
+     "out": "b36",
+     "color": "accent"
+    },
+    {
+     "t": "icon",
+     "id": "mf1",
+     "name": "roomframe",
+     "x": 1320,
+     "y": 740,
+     "size": 360,
+     "from": "pop",
+     "at": "b35:two",
+     "out": "b36",
+     "z": 1
+    },
+    {
+     "t": "icon",
+     "id": "mb1",
+     "name": "button",
+     "x": 1430,
+     "y": 800,
+     "size": 70,
+     "from": "pop",
+     "at": "b35:two",
+     "out": "b36",
+     "z": 4
+    },
+    {
+     "t": "icon",
+     "id": "m1ch",
+     "name": "chair",
+     "x": 1314.3529411764705,
+     "y": 818.8368421052631,
+     "size": 235.2631578947368,
+     "from": "pop",
+     "at": "b35:two",
+     "out": "b36",
+     "z": 2
+    },
+    {
+     "t": "stick",
+     "id": "m1",
+     "x": 1320,
+     "y": 806.6,
+     "from": "bottom",
+     "at": "b35:two",
+     "poses": [
+      [
+       "idle",
+       "b35:two"
+      ],
+      [
+       "point",
+       "b35:pressed"
+      ]
+     ],
+     "mouth": [
+      [
+       "neutral",
+       "b35:two"
+      ],
+      [
+       "o",
+       "b35:pressed"
+      ]
+     ],
+     "out": "b36",
+     "scale": 0.6,
+     "sit": true,
+     "z": 3,
+     "look": [
+      "short"
+     ]
+    },
+    {
+     "t": "icon",
+     "id": "mz1",
+     "name": "bolt",
+     "x": 1380,
+     "y": 640,
+     "size": 70,
+     "from": "slam",
+     "at": "b35:pressed",
+     "out": "b36",
+     "color": "accent"
+    },
+    {
+     "t": "icon",
+     "id": "mf2",
+     "name": "roomframe",
+     "x": 1700,
+     "y": 740,
+     "size": 360,
+     "from": "pop",
+     "at": "b35:two",
+     "out": "b36",
+     "z": 1
+    },
+    {
+     "t": "icon",
+     "id": "mb2",
+     "name": "button",
+     "x": 1810,
+     "y": 800,
+     "size": 70,
+     "from": "pop",
+     "at": "b35:two",
+     "out": "b36",
+     "z": 4
+    },
+    {
+     "t": "icon",
+     "id": "m2ch",
+     "name": "chair",
+     "x": 1694.3529411764705,
+     "y": 818.8368421052631,
+     "size": 235.2631578947368,
+     "from": "pop",
+     "at": "b35:two",
+     "out": "b36",
+     "z": 2
+    },
+    {
+     "t": "stick",
+     "id": "m2",
+     "x": 1700,
+     "y": 806.6,
+     "from": "bottom",
+     "at": "b35:two",
+     "poses": [
+      [
+       "idle",
+       "b35:two"
+      ],
+      [
+       "chin",
+       "b35:pressed"
+      ]
+     ],
+     "mouth": [
+      [
+       "neutral",
+       "b35:two"
+      ],
+      [
+       "smile",
+       "b35:once"
+      ]
+     ],
+     "out": "b36",
+     "scale": 0.6,
+     "sit": true,
+     "z": 3,
+     "look": [
+      "short"
+     ]
+    },
+    {
+     "t": "text",
+     "id": "men",
+     "text": "2 in 3 men",
+     "x": 1320,
+     "y": 400,
+     "size": 54,
+     "from": "slam",
+     "at": "b35:three",
+     "out": "b36",
      "color": "accent",
      "weight": 800
     },
     {
-     "t": "text",
-     "id": "w1",
-     "text": "women: 1 in 4",
-     "x": 1500,
-     "y": 550,
-     "size": 56,
-     "from": "slam",
+     "t": "icon",
+     "id": "wb0",
+     "name": "button",
+     "x": 990,
+     "y": 810,
+     "size": 60,
+     "from": "pop",
      "at": "b36:women",
+     "out": "b37",
+     "z": 4
+    },
+    {
+     "t": "icon",
+     "id": "w0ch",
+     "name": "chair",
+     "x": 894.8235294117648,
+     "y": 825.8526315789474,
+     "size": 218.94736842105272,
+     "from": "pop",
+     "at": "b36:women",
+     "out": "b37",
+     "z": 2
+    },
+    {
+     "t": "stick",
+     "id": "w0",
+     "x": 900,
+     "y": 814.8,
+     "from": "bottom",
+     "at": "b36:women",
+     "poses": [
+      [
+       "idle",
+       "b36:women"
+      ]
+     ],
+     "mouth": [
+      [
+       "neutral",
+       "b36:women"
+      ]
+     ],
+     "out": "b37",
+     "scale": 0.55,
+     "sit": true,
+     "z": 3,
+     "look": [
+      "long",
+      "dress"
+     ]
+    },
+    {
+     "t": "icon",
+     "id": "wb1",
+     "name": "button",
+     "x": 1290,
+     "y": 810,
+     "size": 60,
+     "from": "pop",
+     "at": "b36:women",
+     "out": "b37",
+     "z": 4
+    },
+    {
+     "t": "icon",
+     "id": "w1ch",
+     "name": "chair",
+     "x": 1194.8235294117646,
+     "y": 825.8526315789474,
+     "size": 218.94736842105272,
+     "from": "pop",
+     "at": "b36:women",
+     "out": "b37",
+     "z": 2
+    },
+    {
+     "t": "stick",
+     "id": "w1",
+     "x": 1200,
+     "y": 814.8,
+     "from": "bottom",
+     "at": "b36:women",
+     "poses": [
+      [
+       "idle",
+       "b36:women"
+      ],
+      [
+       "point",
+       "b36:four"
+      ]
+     ],
+     "mouth": [
+      [
+       "neutral",
+       "b36:women"
+      ],
+      [
+       "o",
+       "b36:four"
+      ]
+     ],
+     "out": "b37",
+     "scale": 0.55,
+     "sit": true,
+     "z": 3,
+     "look": [
+      "long",
+      "dress"
+     ]
+    },
+    {
+     "t": "icon",
+     "id": "wz1",
+     "name": "bolt",
+     "x": 1250,
+     "y": 660,
+     "size": 60,
+     "from": "slam",
+     "at": "b36:four",
+     "out": "b37",
+     "color": "accent"
+    },
+    {
+     "t": "icon",
+     "id": "wb2",
+     "name": "button",
+     "x": 1590,
+     "y": 810,
+     "size": 60,
+     "from": "pop",
+     "at": "b36:women",
+     "out": "b37",
+     "z": 4
+    },
+    {
+     "t": "icon",
+     "id": "w2ch",
+     "name": "chair",
+     "x": 1494.8235294117646,
+     "y": 825.8526315789474,
+     "size": 218.94736842105272,
+     "from": "pop",
+     "at": "b36:women",
+     "out": "b37",
+     "z": 2
+    },
+    {
+     "t": "stick",
+     "id": "w2",
+     "x": 1500,
+     "y": 814.8,
+     "from": "bottom",
+     "at": "b36:women",
+     "poses": [
+      [
+       "idle",
+       "b36:women"
+      ]
+     ],
+     "mouth": [
+      [
+       "neutral",
+       "b36:women"
+      ]
+     ],
+     "out": "b37",
+     "scale": 0.55,
+     "sit": true,
+     "z": 3,
+     "look": [
+      "long",
+      "dress"
+     ]
+    },
+    {
+     "t": "icon",
+     "id": "wb3",
+     "name": "button",
+     "x": 1890,
+     "y": 810,
+     "size": 60,
+     "from": "pop",
+     "at": "b36:women",
+     "out": "b37",
+     "z": 4
+    },
+    {
+     "t": "icon",
+     "id": "w3ch",
+     "name": "chair",
+     "x": 1794.8235294117646,
+     "y": 825.8526315789474,
+     "size": 218.94736842105272,
+     "from": "pop",
+     "at": "b36:women",
+     "out": "b37",
+     "z": 2
+    },
+    {
+     "t": "stick",
+     "id": "w3",
+     "x": 1800,
+     "y": 814.8,
+     "from": "bottom",
+     "at": "b36:women",
+     "poses": [
+      [
+       "idle",
+       "b36:women"
+      ]
+     ],
+     "mouth": [
+      [
+       "neutral",
+       "b36:women"
+      ]
+     ],
+     "out": "b37",
+     "scale": 0.55,
+     "sit": true,
+     "z": 3,
+     "look": [
+      "long",
+      "dress"
+     ]
+    },
+    {
+     "t": "text",
+     "id": "wom",
+     "text": "1 in 4 women",
+     "x": 1350,
+     "y": 400,
+     "size": 54,
+     "from": "slam",
+     "at": "b36:four",
      "out": "b37",
      "weight": 800
     },
@@ -1275,6 +2176,94 @@
      "from": "top",
      "at": "b35:pressed",
      "out": "b36"
+    },
+    {
+     "t": "icon",
+     "id": "onech",
+     "name": "chair",
+     "x": 1242.0,
+     "y": 783.7578947368421,
+     "size": 316.84210526315786,
+     "from": "pop",
+     "at": "b37:researchers",
+     "out": "b41",
+     "z": 2
+    },
+    {
+     "t": "stick",
+     "id": "one",
+     "x": 1250,
+     "y": 765.6,
+     "from": "bottom",
+     "at": "b37:researchers",
+     "poses": [
+      [
+       "chin",
+       "b37:wondered"
+      ],
+      [
+       "point",
+       "b38:shocked"
+      ],
+      [
+       "point",
+       "b39:roughly"
+      ],
+      [
+       "give",
+       "b40:pay"
+      ]
+     ],
+     "mouth": [
+      [
+       "smile",
+       "b37:sensations"
+      ],
+      [
+       "o",
+       "b38:shocked"
+      ],
+      [
+       "grin",
+       "b39:roughly"
+      ],
+      [
+       "frown",
+       "b40:pay"
+      ]
+     ],
+     "out": "b41",
+     "scale": 0.85,
+     "sit": true,
+     "z": 3,
+     "look": [
+      "short"
+     ]
+    },
+    {
+     "t": "icon",
+     "id": "obt",
+     "name": "button",
+     "x": 1460,
+     "y": 700,
+     "size": 120,
+     "from": "pop",
+     "at": "b37:researchers",
+     "out": "b41"
+    },
+    {
+     "t": "icon",
+     "id": "oz",
+     "name": "bolt",
+     "x": 1150,
+     "y": 560,
+     "size": 110,
+     "from": "pop",
+     "at": "b38:shocked",
+     "out": "b40",
+     "color": "accent",
+     "pulse": 1.15,
+     "beat": 0.25
     },
     {
      "t": "text",
@@ -1291,7 +2280,7 @@
      "t": "text",
      "id": "n190",
      "text": "190",
-     "x": 1500,
+     "x": 1650,
      "y": 470,
      "size": 150,
      "from": "slam",
@@ -1299,20 +2288,6 @@
      "out": "b41",
      "color": "accent",
      "weight": 800
-    },
-    {
-     "t": "icon",
-     "id": "z2",
-     "name": "bolt",
-     "x": 1360,
-     "y": 470,
-     "size": 100,
-     "from": "pop",
-     "at": "b38:shocked",
-     "out": "b41",
-     "color": "accent",
-     "pulse": 1.06,
-     "beat": 0.3
     },
     {
      "t": "text",
@@ -1326,11 +2301,22 @@
      "out": "b39"
     },
     {
+     "t": "icon",
+     "id": "swt",
+     "name": "stopwatch",
+     "x": 1650,
+     "y": 650,
+     "size": 110,
+     "from": "pop",
+     "at": "b39:five",
+     "out": "b41"
+    },
+    {
      "t": "text",
      "id": "e5",
-     "text": "≈ one every 5 seconds",
-     "x": 1500,
-     "y": 580,
+     "text": "every 5 seconds",
+     "x": 1650,
+     "y": 760,
      "size": 40,
      "from": "bottom",
      "at": "b39:roughly",
@@ -1338,37 +2324,60 @@
      "weight": 800
     },
     {
+     "t": "bubble",
+     "id": "pay2",
+     "text": "I'd pay to never feel that again.",
+     "x": 1000,
+     "y": 360,
+     "size": 200,
+     "from": "pop",
+     "at": "b40:said",
+     "fontSize": 26,
+     "out": "b41"
+    },
+    {
      "t": "text",
      "id": "t8",
-     "text": "they'd said they'd *pay* to avoid it",
+     "text": "…the same people who'd *pay* to avoid it",
      "x": 960,
      "y": 170,
-     "size": 64,
+     "size": 56,
      "from": "top",
      "at": "b40:these",
      "out": "b41"
     },
     {
-     "t": "icon",
-     "id": "q",
-     "name": "thought",
-     "x": 660,
-     "y": 330,
-     "size": 160,
-     "from": "pop",
-     "at": "b41:why",
-     "out": "b42"
-    },
-    {
-     "t": "icon",
-     "id": "qi",
-     "name": "question",
-     "x": 662,
-     "y": 322,
-     "size": 60,
-     "from": "pop",
-     "at": "b41:why",
-     "out": "b42"
+     "t": "stick",
+     "id": "h2",
+     "x": 400,
+     "y": 690,
+     "from": "left",
+     "at": "b41:so",
+     "poses": [
+      [
+       "chin",
+       "b41:why"
+      ],
+      [
+       "shrug",
+       "b42:maybe"
+      ],
+      [
+       "explain",
+       "b42:zap"
+      ]
+     ],
+     "mouth": [
+      [
+       "neutral",
+       "b41:so"
+      ],
+      [
+       "smile",
+       "b42:maybe"
+      ]
+     ],
+     "talk": false
     },
     {
      "t": "text",
