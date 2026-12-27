@@ -171,6 +171,17 @@ export const PLACES = {
       <rect x="1560" y="380" width="520" height="320" rx="18" fill="${C.ink}" ${K}/><rect x="1580" y="400" width="480" height="280" rx="8" fill="#CFE3EA"/>
       <rect x="1600" y="760" width="440" height="180" fill="${C.woodDk}" ${K}/>${plant(2300)}`;
   },
+  // cinema: two screening rooms. Room A screen x 100..900 (y 140..560), room B screen x 1500..2300; divider wall at x 1200.
+  // The audience faces the camera and looks up at the screen; beats draw the film on the screen and P.seats() in front of the people.
+  cinema() {
+    const room = (x0, x1) => `<rect x="${x0}" y="-1000" width="${x1 - x0}" height="1940" fill="#4A4152"/>${Array.from({ length: Math.floor((x1 - x0) / 120) }, (_, i) => `<rect x="${x0 + 20 + i * 120}" y="60" width="70" height="840" rx="30" fill="#544A5E"/>`).join("")}`;
+    return `${room(W0, 1200)}${room(1200, W0 + WW)}<rect x="1170" y="-1000" width="60" height="1940" fill="#2E2833"/>
+      <rect x="80" y="120" width="840" height="460" fill="${C.ink}"/><rect x="100" y="140" width="800" height="420" fill="#DDE3E6"/>
+      <rect x="1480" y="120" width="840" height="460" fill="${C.ink}"/><rect x="1500" y="140" width="800" height="420" fill="#DDE3E6"/>
+      <path d="M 60 120 L 940 120 M 1460 120 L 2340 120" stroke="#8E2F2A" stroke-width="40"/>
+      <rect x="${W0}" y="940" width="${WW}" height="1000" fill="#5A3A3A"/><path d="M ${W0} 940 L ${W0 + WW} 940" ${INK} stroke-width="6"/>
+      `;
+  },
 };
 export const placeNames = Object.keys(PLACES);
 
@@ -289,5 +300,17 @@ export const P = {
   paintCan(col = C.olive) { return `<rect x="-60" y="-120" width="120" height="120" rx="10" fill="${C.grey}" ${K}/><path d="M -60 -120 Q 0 -60 60 -120" fill="${col}"/><path d="M -60 -120 Q 0 -160 60 -120" fill="none" ${K3}/>`; },
   piggyBank(col = C.pink) { return `<ellipse cx="0" cy="-90" rx="110" ry="80" fill="${col}" ${K}/><circle cx="96" cy="-100" r="26" fill="${col}" ${K}/><circle cx="40" cy="-120" r="8" fill="${C.ink}"/><rect x="-20" y="-176" width="60" height="10" rx="5" fill="${C.ink}"/><path d="M -60 -20 L -60 0 M 50 -20 L 50 0" ${INK} stroke-width="16"/>`; },
   ruler(len = 400) { return `<rect x="0" y="-30" width="${len}" height="60" rx="6" fill="${C.mustard}" ${K}/>${Array.from({ length: Math.floor(len / 40) }, (_, i) => `<path d="M ${20 + i * 40} -30 L ${20 + i * 40} ${i % 2 ? -10 : 0}" ${K3}/>`).join("")}`; },
+  // a row of cinema seats (draw AFTER the people sitting in them). n seats, gap 170
+  seats(n = 4, col = "#8E2F2A") { return Array.from({ length: n }, (_, i) => `<rect x="${i * 170 - 75}" y="-150" width="150" height="150" rx="24" fill="${col}" ${K}/><rect x="${i * 170 - 85}" y="-40" width="170" height="40" rx="10" fill="#6E2421" ${K3}/>`).join(""); },
+  // film frames, drawn to fill a screen (800 x 420, origin at the screen's top-left)
+  filmSad() { return `<rect width="800" height="420" fill="#9AA6B2"/>${Array.from({ length: 30 }, (_, i) => `<path d="M ${(i * 71) % 800} ${(i * 37) % 360} l -14 40" stroke="#E6EEF2" stroke-width="5" stroke-linecap="round"/>`).join("")}<path d="M 0 360 L 800 360 L 800 420 L 0 420 Z" fill="#6F7C86"/>${at(400, 380, 0.6, bean({ face: "sad", color: C.slate, noShadow: true }))}<path d="M 380 140 Q 376 156 380 162 Q 386 156 380 140 Z" fill="#CFE3EA" stroke="${C.ink}" stroke-width="2"/>`; },
+  filmNature() { return `<rect width="800" height="420" fill="#7FB3C6"/><rect y="300" width="800" height="120" fill="#5E95A8"/>${at(300, 200, 2.2, `<path d="M -50 -10 Q -10 -50 40 -10 Q -10 30 -50 -10 Z" fill="${C.mustard}" ${K3}/><path d="M 40 -10 L 70 -30 L 70 10 Z" fill="${C.mustard}" ${K3}/><circle cx="-26" cy="-14" r="5" fill="${C.ink}"/>`)}${at(560, 300, 1.4, `<path d="M -50 -10 Q -10 -50 40 -10 Q -10 30 -50 -10 Z" fill="${C.terra}" ${K3}/><path d="M 40 -10 L 70 -30 L 70 10 Z" fill="${C.terra}" ${K3}/><circle cx="-26" cy="-14" r="5" fill="${C.ink}"/>`)}${[[120, 400], [700, 410], [640, 380]].map(([x, y]) => `<path d="M ${x} ${y} q -20 -60 0 -120 q 20 -60 0 -100" fill="none" stroke="${C.olive}" stroke-width="12" stroke-linecap="round"/>`).join("")}<circle cx="200" cy="80" r="10" fill="none" stroke="${C.white}" stroke-width="4"/><circle cx="230" cy="40" r="14" fill="none" stroke="${C.white}" stroke-width="4"/>`; },
+  headphones(col = C.red) { return `<path d="M -80 -20 Q -80 -130 0 -130 Q 80 -130 80 -20" fill="none" ${INK} stroke-width="18"/><rect x="-104" y="-50" width="48" height="84" rx="16" fill="${col}" ${K}/><rect x="56" y="-50" width="48" height="84" rx="16" fill="${col}" ${K}/>`; },
+  busStop() { return `<path d="M -160 0 L -160 -380 M 160 0 L 160 -380" ${INK} stroke-width="12"/><rect x="-190" y="-410" width="380" height="50" rx="10" fill="${C.slateDk}" ${K}/><rect x="-150" y="-360" width="300" height="250" fill="#BFD9E6" opacity="0.6" ${K3}/><rect x="-140" y="-110" width="280" height="24" rx="8" fill="${C.wood}" ${K3}/>
+    <path d="M 230 0 L 230 -330" ${INK} stroke-width="10"/><circle cx="230" cy="-360" r="44" fill="${C.white}" ${K}/>${txt(230, -358, "BUS", 26, C.slateDk, { font: "bold" })}`; },
+  rain(w = 1600, h = 900, n = 90) { return Array.from({ length: n }, (_, i) => `<path d="M ${(i * 137) % w} ${(i * 211) % h} l -16 48" stroke="#9FB8C6" stroke-width="6" stroke-linecap="round"/>`).join(""); },
+  splash() { return [-60, -30, 0, 30, 60].map((a) => `<path d="M 0 0 Q ${a * 2} -120 ${a * 4} -60" fill="none" stroke="#9FB8C6" stroke-width="12" stroke-linecap="round"/>`).join(""); },
+  calendarPage(top = "NOV", big = "27", col = C.red, sub = "") { return `<rect x="-150" y="-200" width="300" height="300" rx="14" fill="${C.white}" ${K}/><rect x="-150" y="-200" width="300" height="80" rx="14" fill="${col}" ${K}/>${txt(0, -158, top, 40, C.white, { font: "bold" })}${txt(0, -10, big, big.length > 3 ? 46 : 120, C.ink, { font: "bold" })}${sub ? txt(0, 66, sub, 30, col, { font: "bold" }) : ""}`; },
+  binoculars() { return `<circle cx="-34" cy="0" r="30" fill="${C.ink}"/><circle cx="34" cy="0" r="30" fill="${C.ink}"/><circle cx="-34" cy="0" r="16" fill="#BFD9E6"/><circle cx="34" cy="0" r="16" fill="#BFD9E6"/><rect x="-12" y="-14" width="24" height="20" fill="${C.ink}"/>`; },
   thoughtCompare(left = "", right = "") { return `<circle cx="-40" cy="20" r="14" fill="${C.white}" ${K3}/><circle cx="-80" cy="-20" r="20" fill="${C.white}" ${K3}/><ellipse cx="-280" cy="-160" rx="260" ry="140" fill="${C.white}" ${K}/><g transform="translate(-380 -100)">${left}</g><g transform="translate(-180 -100)">${right}</g>`; },
 };

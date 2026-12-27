@@ -1,0 +1,5 @@
+.hyperframes/
+node_modules/
+renders/sample.mp4
+renders/work-*
+renders/.*
