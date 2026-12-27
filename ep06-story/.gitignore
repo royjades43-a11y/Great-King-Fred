@@ -1,0 +1,8 @@
+.hyperframes/
+node_modules/
+renders/how-much-in-the-bank.mp4
+renders/sample.mp4
+renders/work-*
+renders/.*
+render*.log
+snap/

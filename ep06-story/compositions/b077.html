@@ -1,0 +1,104 @@
+<template>
+  <style>
+    @font-face { font-family: "Patrick Hand"; src: url("assets/fonts/PatrickHand.woff2") format("woff2"); font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #b077-cam { position: absolute; inset: 0; }
+    #b077-cam > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .tag-wrap { position: absolute; left: 0; right: 0; text-align: center; }
+    .tag { display: inline-block; position: relative; font-family: "Archivo Black"; letter-spacing: 0.01em; line-height: 1;
+      padding: 20px 44px 20px 76px; border: 5px solid #231F1C; border-radius: 10px 18px 18px 10px;
+      box-shadow: 8px 8px 0 rgba(35,31,28,0.18); }
+    .tag::before { content: ""; position: absolute; left: 30px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: #F4EBD5; border: 4px solid #231F1C; }
+    .tag::after { content: ""; position: absolute; left: 36px; bottom: 50%; width: 4px; height: 90px; background: #231F1C; transform-origin: 50% 100%; transform: rotate(-28deg); margin-bottom: 8px; }
+    .rcpt-wrap { position: absolute; }
+    .rcpt-slot { height: 22px; background: #231F1C; border-radius: 11px; margin: 0 -18px; position: relative; z-index: 2; }
+    .rcpt-clip { overflow: hidden; margin-top: -8px; }
+    .rcpt { background: #FFFDF7; border: 4px solid #231F1C; border-top: none; padding: 26px 30px 40px; font-family: "Space Mono"; font-weight: 700; color: #231F1C;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 95% 97%, 90% 100%, 85% 97%, 80% 100%, 75% 97%, 70% 100%, 65% 97%, 60% 100%, 55% 97%, 50% 100%, 45% 97%, 40% 100%, 35% 97%, 30% 100%, 25% 97%, 20% 100%, 15% 97%, 10% 100%, 5% 97%, 0 100%); }
+    .rt { text-align: center; font-family: "Archivo Black"; font-size: 34px; border-bottom: 3px dashed #231F1C; padding-bottom: 12px; margin-bottom: 14px; }
+    .rl { display: flex; justify-content: space-between; font-size: 30px; line-height: 1.5; }
+    .rtot { display: flex; justify-content: space-between; align-items: baseline; border-top: 3px dashed #231F1C; margin-top: 14px; padding-top: 14px; font-size: 34px; }
+    .rtot span:last-child { font-family: "Archivo Black"; font-size: 60px; color: #C4553F; }
+    .rf { text-align: center; font-size: 22px; margin-top: 12px; opacity: 0.7; }
+    .chap-wrap { position: absolute; left: 0; right: 0; top: 70px; text-align: center; }
+    .chap { display: inline-block; font-family: "Archivo Black"; font-size: 78px; line-height: 1.05; padding: 18px 46px 22px; border: 10px double; border-radius: 14px; background: rgba(244,235,213,0.6); }
+    .chap small { display: block; font-size: 34px; letter-spacing: 0.2em; }
+  </style>
+  <div id="root" data-composition-id="b077" data-width="1920" data-height="1080">
+    <!-- Most people keep their emergency money -->
+    <div id="b077-cam" data-layout-allow-overflow>
+      <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+        <defs><filter id="b077-rough" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence id="b077-turb" type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="1"/>
+          <feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+        <g id="b077-world" transform="translate(960 540) scale(0.9) translate(-800 -620)"><g filter="url(#b077-rough)">
+<rect x="-800" y="-1000" width="4000" height="1940" fill="#EADFC8"/><rect x="-800" y="940" width="4000" height="1000" fill="#CFC4AC"/><path d="M -800 940 L 3200 940" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><rect x="-300" y="150" width="90" height="790" fill="#FFFDF7" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><rect x="-320" y="130" width="130" height="40" fill="#FFFDF7" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><rect x="-320" y="900" width="130" height="40" fill="#FFFDF7" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><rect x="1700" y="150" width="90" height="790" fill="#FFFDF7" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><rect x="1680" y="130" width="130" height="40" fill="#FFFDF7" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><rect x="1680" y="900" width="130" height="40" fill="#FFFDF7" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+      <rect x="200" y="300" width="1200" height="60" fill="#6F7C52" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><text x="800" y="330" font-family="Archivo Black" font-size="44" fill="#FFFDF7" text-anchor="middle" dominant-baseline="middle">BANK</text>
+      <rect x="250" y="400" width="300" height="260" fill="#CFE3EA" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M 250 470 L 550 470" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><rect x="340" y="620" width="120" height="40" fill="#231F1C" opacity="0.3"/><rect x="650" y="400" width="300" height="260" fill="#CFE3EA" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M 650 470 L 950 470" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><rect x="740" y="620" width="120" height="40" fill="#231F1C" opacity="0.3"/><rect x="1050" y="400" width="300" height="260" fill="#CFE3EA" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M 1050 470 L 1350 470" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><rect x="1140" y="620" width="120" height="40" fill="#231F1C" opacity="0.3"/><rect x="200" y="660" width="1200" height="280" fill="#C68A5B" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><rect x="180" y="650" width="1240" height="30" fill="#A56C43" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+      <circle cx="2250" cy="560" r="300" fill="#C9C3B6" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><circle cx="2250" cy="560" r="230" fill="#B8B2A5" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+      <path d="M 2250 560 L 2360 560 M 2250 560 L 2140 560" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="14"/><path d="M 2250 560 L 2305 655.2627944162882 M 2250 560 L 2195 464.7372055837118" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="14"/><path d="M 2250 560 L 2195 655.2627944162882 M 2250 560 L 2305 464.7372055837117" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="14"/>
+      <circle cx="2250" cy="560" r="40" fill="#E9C25B" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+<g transform="translate(800 620) rotate(0) scale(0.6)"><g id="b077-e0"><g id="b077-e0-i"><ellipse cx="0" cy="0" rx="100" ry="15" fill="#231F1C" opacity="0.12"/>
+  <path d="M -28 -78 L -32 -14 M 28 -78 L 32 -14" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M -62 -2 Q -64 -22 -36 -20 Q -18 -18 -18 -2 Z" fill="#B8704F" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M 62 -2 Q 64 -22 36 -20 Q 18 -18 18 -2 Z" fill="#B8704F" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  
+  <path d="M 6 -372 Q 2 -392 4 -408" fill="none" stroke="#6F7C52" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 4 -404 Q -26 -420 -34 -398 Q -12 -388 4 -404 Z" fill="#8E9B6A" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M 4 -400 Q 30 -424 40 -402 Q 18 -388 4 -400 Z" fill="#8E9B6A" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M -78 -250 C -80 -330 -40 -372 6 -372 C 56 -372 86 -330 82 -260 L 80 -150 C 82 -95 50 -70 0 -70 C -50 -70 -80 -95 -78 -150 Z" fill="#9CC9B9" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M -56 -296 Q -50 -334 -18 -348" fill="none" stroke="#FFFDF7" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+  
+  
+  
+  <ellipse cx="-22" cy="-288" rx="15" ry="19" fill="#FFFDF7" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><ellipse cx="28" cy="-288" rx="15" ry="19" fill="#FFFDF7" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="-22" cy="-286" r="7" fill="#231F1C"/><circle cx="28" cy="-286" r="7" fill="#231F1C"/><path d="M -20 -250 Q 2 -230 24 -250" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  
+  
+  <path d="M -74 -190 Q -104 -150 -100 -104" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M 78 -190 Q 108 -150 104 -104" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  
+  <circle cx="-100" cy="-104" r="11" fill="#9CC9B9" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="104" cy="-104" r="11" fill="#9CC9B9" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  </g></g></g><g transform="translate(600 940) rotate(0) scale(1)"><g id="b077-e1"><g id="b077-e1-i"><ellipse cx="0" cy="0" rx="100" ry="15" fill="#231F1C" opacity="0.12"/>
+  <path d="M -28 -78 L -32 -14 M 28 -78 L 32 -14" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M -62 -2 Q -64 -22 -36 -20 Q -18 -18 -18 -2 Z" fill="#B8704F" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M 62 -2 Q 64 -22 36 -20 Q 18 -18 18 -2 Z" fill="#B8704F" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  
+  <path d="M 6 -372 Q 2 -392 4 -408" fill="none" stroke="#6F7C52" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 4 -404 Q -26 -420 -34 -398 Q -12 -388 4 -404 Z" fill="#8E9B6A" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M 4 -400 Q 30 -424 40 -402 Q 18 -388 4 -400 Z" fill="#8E9B6A" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M -78 -250 C -80 -330 -40 -372 6 -372 C 56 -372 86 -330 82 -260 L 80 -150 C 82 -95 50 -70 0 -70 C -50 -70 -80 -95 -78 -150 Z" fill="#E2B04A" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M -56 -296 Q -50 -334 -18 -348" fill="none" stroke="#FFFDF7" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+  
+  
+  
+  <ellipse cx="-22" cy="-288" rx="15" ry="19" fill="#FFFDF7" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><ellipse cx="28" cy="-288" rx="15" ry="19" fill="#FFFDF7" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="-22" cy="-286" r="7" fill="#231F1C"/><circle cx="28" cy="-286" r="7" fill="#231F1C"/><path d="M -20 -250 Q 2 -230 24 -250" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  
+  
+  <path d="M -74 -190 Q -84 -130 -26 -150" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M 78 -190 Q 88 -130 30 -150" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <g transform="translate(2 -150) rotate(0) scale(0.6)"><rect x="-230" y="-80" width="460" height="160" rx="22" fill="#FFFDF7" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><rect x="-230" y="-80" width="24" height="160" rx="10" fill="#5F7C90"/>
+    <text x="-190" y="-30" font-family="Archivo Black" font-size="34" fill="#231F1C" text-anchor="start" dominant-baseline="middle">CHECKING</text><text x="-190" y="34" font-family="Archivo Black" font-size="46" fill="#231F1C" text-anchor="start" dominant-baseline="middle">$4,800</text></g>
+  <circle cx="-26" cy="-150" r="11" fill="#E2B04A" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="30" cy="-150" r="11" fill="#E2B04A" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  </g></g></g><g transform="translate(1150 700) rotate(0) scale(1)"><g id="b077-e2"><g id="b077-e2-i"><g transform="rotate(-8)" opacity="0.92"><rect x="-233" y="-42.5" width="466" height="85" rx="12" fill="none" stroke="#C4553F" stroke-width="10"/>
+  <rect x="-221" y="-30.5" width="442" height="61" rx="6" fill="none" stroke="#C4553F" stroke-width="4"/><text x="0" y="4" font-family="Archivo Black" font-size="50" fill="#C4553F" text-anchor="middle" dominant-baseline="middle">BIG MISTAKE</text></g></g></g></g>
+        </g></g>
+      </svg>
+      
+    </div>
+    <div class="tag-wrap" style="top:56px"><div id="b077-tag" class="tag" style="background:#C4553F; color:#FFFDF7; font-size:64px">CHECKING = BIG MISTAKE</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    (() => { const w = document.querySelector("#b077-world"); const c = { x: 800, y: 620, z: 0.9 };
+      const ap = () => w.setAttribute("transform", "translate(960 540) scale(" + c.z + ") translate(" + (-c.x) + " " + (-c.y) + ")");
+      tl.set(c, { x: 800, y: 620, z: 0.9, onUpdate: ap }, 0);
+      tl.to(c, { x: 800, y: 620, z: 0.9, duration: 0.90, ease: "power2.inOut", onUpdate: ap }, 0);
+      tl.to(c, { x: 800, y: 620, z: 0.9225, duration: 3.90, ease: "none", onUpdate: ap }, 0.90); })();
+    tl.fromTo("#b077-tag", { opacity: 0, rotation: -16, transformOrigin: "34px 50%" }, { opacity: 1, rotation: 0, duration: 0.9, ease: "elastic.out(1, 0.45)" }, 3.52);
+    
+    tl.fromTo("#b077-e0-i", { y: 0 }, { y: -8, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0.470);
+    
+    tl.fromTo("#b077-e1-i", { y: 0 }, { y: -8, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0.610);
+    tl.fromTo("#b077-e2", { opacity: 0, scale: 2.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.in" }, 3.52);
+    [[0.000,1],[0.125,2],[0.250,3],[0.375,4],[0.500,1],[0.625,2],[0.750,3],[0.875,4],[1.000,1],[1.125,2],[1.250,3],[1.375,4],[1.500,1],[1.625,2],[1.750,3],[1.875,4],[2.000,1],[2.125,2],[2.250,3],[2.375,4],[2.500,1],[2.625,2],[2.750,3],[2.875,4],[3.000,1],[3.125,2],[3.250,3],[3.375,4],[3.500,1],[3.625,2],[3.750,3],[3.875,4],[4.000,1],[4.125,2],[4.250,3],[4.375,4],[4.500,1],[4.625,2],[4.750,3]].forEach(([t, s]) => tl.set("#b077-turb", { attr: { seed: s } }, t));
+    window.__timelines["b077"] = tl;
+  </script>
+</template>

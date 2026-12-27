@@ -1,0 +1,85 @@
+<template>
+  <style>
+    @font-face { font-family: "Patrick Hand"; src: url("assets/fonts/PatrickHand.woff2") format("woff2"); font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #b065-cam { position: absolute; inset: 0; }
+    #b065-cam > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .tag-wrap { position: absolute; left: 0; right: 0; text-align: center; }
+    .tag { display: inline-block; position: relative; font-family: "Archivo Black"; letter-spacing: 0.01em; line-height: 1;
+      padding: 20px 44px 20px 76px; border: 5px solid #231F1C; border-radius: 10px 18px 18px 10px;
+      box-shadow: 8px 8px 0 rgba(35,31,28,0.18); }
+    .tag::before { content: ""; position: absolute; left: 30px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: #F4EBD5; border: 4px solid #231F1C; }
+    .tag::after { content: ""; position: absolute; left: 36px; bottom: 50%; width: 4px; height: 90px; background: #231F1C; transform-origin: 50% 100%; transform: rotate(-28deg); margin-bottom: 8px; }
+    .rcpt-wrap { position: absolute; }
+    .rcpt-slot { height: 22px; background: #231F1C; border-radius: 11px; margin: 0 -18px; position: relative; z-index: 2; }
+    .rcpt-clip { overflow: hidden; margin-top: -8px; }
+    .rcpt { background: #FFFDF7; border: 4px solid #231F1C; border-top: none; padding: 26px 30px 40px; font-family: "Space Mono"; font-weight: 700; color: #231F1C;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 95% 97%, 90% 100%, 85% 97%, 80% 100%, 75% 97%, 70% 100%, 65% 97%, 60% 100%, 55% 97%, 50% 100%, 45% 97%, 40% 100%, 35% 97%, 30% 100%, 25% 97%, 20% 100%, 15% 97%, 10% 100%, 5% 97%, 0 100%); }
+    .rt { text-align: center; font-family: "Archivo Black"; font-size: 34px; border-bottom: 3px dashed #231F1C; padding-bottom: 12px; margin-bottom: 14px; }
+    .rl { display: flex; justify-content: space-between; font-size: 30px; line-height: 1.5; }
+    .rtot { display: flex; justify-content: space-between; align-items: baseline; border-top: 3px dashed #231F1C; margin-top: 14px; padding-top: 14px; font-size: 34px; }
+    .rtot span:last-child { font-family: "Archivo Black"; font-size: 60px; color: #C4553F; }
+    .rf { text-align: center; font-size: 22px; margin-top: 12px; opacity: 0.7; }
+    .chap-wrap { position: absolute; left: 0; right: 0; top: 70px; text-align: center; }
+    .chap { display: inline-block; font-family: "Archivo Black"; font-size: 78px; line-height: 1.05; padding: 18px 46px 22px; border: 10px double; border-radius: 14px; background: rgba(244,235,213,0.6); }
+    .chap small { display: block; font-size: 34px; letter-spacing: 0.2em; }
+  </style>
+  <div id="root" data-composition-id="b065" data-width="1920" data-height="1080">
+    <!-- the flight home -->
+    <div id="b065-cam" data-layout-allow-overflow>
+      <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+        <defs><filter id="b065-rough" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence id="b065-turb" type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="1"/>
+          <feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+        <g id="b065-world" transform="translate(960 540) scale(0.85) translate(-1500 -620)"><g filter="url(#b065-rough)">
+<rect x="-800" y="-1000" width="4000" height="1940" fill="#E4E1D8"/><rect x="200" y="140" width="1700" height="640" fill="#CFE6EE" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M 350 260 q 60 -56 120 0 q 60 -56 120 0" fill="none" stroke="#FFFDF7" stroke-width="14" stroke-linecap="round"/><path d="M 1200 310 q 60 -56 120 0 q 60 -56 120 0" fill="none" stroke="#FFFDF7" stroke-width="14" stroke-linecap="round"/>
+      <g transform="translate(1050 470)"><path d="M -520 0 Q -520 -60 -440 -60 L 420 -60 Q 520 -40 540 0 Q 520 40 420 50 L -440 50 Q -520 50 -520 0 Z" fill="#FFFDF7" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+      <path d="M -60 -50 L 140 -260 L 220 -260 L 120 -50 Z M -60 40 L 120 230 L 200 230 L 100 40 Z" fill="#5F7C90" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M -480 -50 L -540 -200 L -460 -200 L -400 -60 Z" fill="#C4553F" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+      <circle cx="-340" cy="-10" r="14" fill="#9FB8C6" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="-260" cy="-10" r="14" fill="#9FB8C6" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="-180" cy="-10" r="14" fill="#9FB8C6" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="-100" cy="-10" r="14" fill="#9FB8C6" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="-20" cy="-10" r="14" fill="#9FB8C6" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="60" cy="-10" r="14" fill="#9FB8C6" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="140" cy="-10" r="14" fill="#9FB8C6" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="220" cy="-10" r="14" fill="#9FB8C6" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="300" cy="-10" r="14" fill="#9FB8C6" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></g>
+      <path d="M 600 140 L 600 780" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/><path d="M 1050 140 L 1050 780" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/><path d="M 1500 140 L 1500 780" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+      <rect x="2000" y="180" width="560" height="380" rx="12" fill="#231F1C" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><text x="2280" y="230" font-family="Archivo Black" font-size="36" fill="#E9C25B" text-anchor="middle" dominant-baseline="middle">DEPARTURES</text>
+      <text x="2050" y="300" font-family="Space Mono" font-weight="700" font-size="32" fill="#FFFDF7" text-anchor="start" dominant-baseline="middle">HOME   14:05</text><text x="2050" y="366" font-family="Space Mono" font-weight="700" font-size="32" fill="#FFFDF7" text-anchor="start" dominant-baseline="middle">NYC    15:30</text><text x="2050" y="432" font-family="Space Mono" font-weight="700" font-size="32" fill="#FFFDF7" text-anchor="start" dominant-baseline="middle">LA     16:10</text><text x="2050" y="498" font-family="Space Mono" font-weight="700" font-size="32" fill="#FFFDF7" text-anchor="start" dominant-baseline="middle">MIAMI  17:45</text>
+      <rect x="-800" y="940" width="4000" height="1000" fill="#BDB7A8"/><path d="M -800 940 L 3200 940" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+<g transform="translate(1300 940) rotate(0) scale(1)"><g id="b065-e0"><g id="b065-e0-i"><ellipse cx="0" cy="0" rx="100" ry="15" fill="#231F1C" opacity="0.12"/>
+  <path d="M -28 -78 L -32 -14 M 28 -78 L 32 -14" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M -62 -2 Q -64 -22 -36 -20 Q -18 -18 -18 -2 Z" fill="#B8704F" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M 62 -2 Q 64 -22 36 -20 Q 18 -18 18 -2 Z" fill="#B8704F" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  
+  <path d="M 6 -372 Q 2 -392 4 -408" fill="none" stroke="#6F7C52" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 4 -404 Q -26 -420 -34 -398 Q -12 -388 4 -404 Z" fill="#8E9B6A" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M 4 -400 Q 30 -424 40 -402 Q 18 -388 4 -400 Z" fill="#8E9B6A" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M -78 -250 C -80 -330 -40 -372 6 -372 C 56 -372 86 -330 82 -260 L 80 -150 C 82 -95 50 -70 0 -70 C -50 -70 -80 -95 -78 -150 Z" fill="#E2B04A" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M -56 -296 Q -50 -334 -18 -348" fill="none" stroke="#FFFDF7" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+  
+  
+  
+  <ellipse cx="-22" cy="-288" rx="15" ry="19" fill="#FFFDF7" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><ellipse cx="28" cy="-288" rx="15" ry="19" fill="#FFFDF7" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="-22" cy="-286" r="7" fill="#231F1C"/><circle cx="28" cy="-286" r="7" fill="#231F1C"/><path d="M -40 -318 L -12 -326 M 16 -326 L 44 -318" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><path d="M -18 -240 Q -9 -250 0 -242 Q 9 -234 20 -244" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  
+  <path d="M -96 -330 Q -104 -312 -96 -306 Q -88 -312 -96 -330 Z" fill="#8FA7B4" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><path d="M 104 -310 Q 96 -292 104 -286 Q 112 -292 104 -310 Z" fill="#8FA7B4" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M -74 -190 Q -104 -150 -100 -104" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M 78 -190 Q 120 -160 120 -128" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <g transform="translate(124 -128) rotate(0) scale(0.7)"><rect x="-90" y="-180" width="180" height="180" rx="16" fill="#B8704F" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M -36 -180 L -36 -214 L 36 -214 L 36 -180" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/><path d="M -90 -100 L 90 -100" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></g>
+  <circle cx="-100" cy="-104" r="11" fill="#E2B04A" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="120" cy="-128" r="11" fill="#E2B04A" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  </g></g></g><g transform="translate(1700 900) rotate(0) scale(1)"><g id="b065-e1"><g id="b065-e1-i"><path d="M 0 -148.50000000000003 L 0 -26 Q 0 0 -26 0 Q -50 0 -50 -26" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+    <path d="M -99.00000000000001 -143.55 Q -99.00000000000001 -217.80000000000004 0 -222.75000000000003 Q 99.00000000000001 -217.80000000000004 99.00000000000001 -143.55 Q -74.25000000000001 -157.85000000000002 -49.50000000000001 -143.55 Q -24.750000000000004 -157.85000000000002 0 -143.55 Q 24.750000000000004 -157.85000000000002 49.50000000000001 -143.55 Q 74.25000000000001 -157.85000000000002 99.00000000000001 -143.55" fill="#C4553F" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <path d="M 0 -222.75000000000003 Q -39.60000000000001 -188.10000000000002 -49.50000000000001 -143.55 M 0 -222.75000000000003 Q 39.60000000000001 -188.10000000000002 49.50000000000001 -143.55" fill="none" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+    <path d="M 0 -222.75000000000003 L 0 -248.75000000000003" stroke="#231F1C" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+    <text x="0" y="-180.18000000000004" font-family="Archivo Black" font-size="22" fill="#FFFDF7" text-anchor="middle" dominant-baseline="middle">$1,000</text></g></g></g>
+        </g></g>
+      </svg>
+      
+    </div>
+    
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    (() => { const w = document.querySelector("#b065-world"); const c = { x: 1500, y: 620, z: 0.85 };
+      const ap = () => w.setAttribute("transform", "translate(960 540) scale(" + c.z + ") translate(" + (-c.x) + " " + (-c.y) + ")");
+      tl.set(c, { x: 1500, y: 620, z: 0.85, onUpdate: ap }, 0);
+      tl.to(c, { x: 1500, y: 620, z: 0.85, duration: 0.90, ease: "power2.inOut", onUpdate: ap }, 0);
+      tl.to(c, { x: 1500, y: 620, z: 0.8712, duration: 1.20, ease: "none", onUpdate: ap }, 0.90); })();
+    tl.fromTo("#b065-e0", { opacity: 0, x: -520 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.12);
+    tl.fromTo("#b065-e1", { opacity: 0, scale: 0.55, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.2)" }, 1.14);
+    [[0.000,1],[0.125,2],[0.250,3],[0.375,4],[0.500,1],[0.625,2],[0.750,3],[0.875,4],[1.000,1],[1.125,2],[1.250,3],[1.375,4],[1.500,1],[1.625,2],[1.750,3],[1.875,4],[2.000,1]].forEach(([t, s]) => tl.set("#b065-turb", { attr: { seed: s } }, t));
+    window.__timelines["b065"] = tl;
+  </script>
+</template>

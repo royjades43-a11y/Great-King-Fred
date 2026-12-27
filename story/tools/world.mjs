@@ -182,6 +182,29 @@ export const PLACES = {
       <rect x="${W0}" y="940" width="${WW}" height="1000" fill="#5A3A3A"/><path d="M ${W0} 940 L ${W0 + WW} 940" ${INK} stroke-width="6"/>
       `;
   },
+  // mechanic's garage: tool wall x 100..800, car lift at x 1300 (posts 1000 / 1600), roll-up door x 1900..2500 open to the street
+  garage() {
+    const tools = Array.from({ length: 6 }, (_, i) => { const x = 160 + i * 110; return i % 2 ? `<path d="M ${x} 330 L ${x} 470" ${INK} stroke-width="14"/><circle cx="${x}" cy="320" r="22" fill="none" ${INK} stroke-width="10"/>` : `<rect x="${x - 16}" y="320" width="32" height="150" rx="8" fill="${C.red}" ${K3}/>`; }).join("");
+    return `${wall("#C9D2D6")}<rect x="${W0}" y="-1000" width="${WW}" height="1180" fill="#B9C4C9"/><path d="M ${W0} 180 L ${W0 + WW} 180" ${INK} stroke-width="5"/>
+      <rect x="100" y="280" width="700" height="240" fill="#D9B07A" ${K}/>${Array.from({ length: 40 }, (_, i) => `<circle cx="${130 + (i % 10) * 70}" cy="${300 + Math.floor(i / 10) * 60}" r="4" fill="${C.woodDk}"/>`).join("")}${tools}
+      <rect x="140" y="700" width="300" height="240" fill="${C.red}" ${K}/>${[740, 820, 880].map((y) => `<path d="M 140 ${y} L 440 ${y}" ${K3}/>`).join("")}
+      <rect x="980" y="380" width="40" height="560" fill="${C.mustard}" ${K}/><rect x="1580" y="380" width="40" height="560" fill="${C.mustard}" ${K}/>
+      <rect x="1880" y="200" width="640" height="740" fill="${SKY}" ${K}/><rect x="1880" y="200" width="640" height="120" fill="#9FB0B8" ${K3}/>${[230, 260, 290].map((y) => `<path d="M 1880 ${y} L 2520 ${y}" ${K3}/>`).join("")}
+      ${at(2200, 940, 1.6, house({ color: C.olive }))}
+      ${ground("#9A9C98")}${Array.from({ length: 10 }, (_, i) => `<ellipse cx="${-300 + i * 400}" cy="${1000 + (i % 3) * 40}" rx="70" ry="14" fill="${C.ink}" opacity="0.12"/>`).join("")}
+      <rect x="150" y="170" width="600" height="80" rx="10" fill="${C.ink}" ${K3}/>${txt(450, 212, "AUTO REPAIR", 44, C.gold, { font: "bold" })}`;
+  },
+  // airport gate: big window with a plane x 200..1900, departures board at 2200, seats row at 1000
+  airport() {
+    return `${wall("#E4E1D8")}<rect x="200" y="140" width="1700" height="640" fill="#CFE6EE" ${K}/>${clouds([350, 1200], 260)}
+      <g transform="translate(1050 470)"><path d="M -520 0 Q -520 -60 -440 -60 L 420 -60 Q 520 -40 540 0 Q 520 40 420 50 L -440 50 Q -520 50 -520 0 Z" fill="${C.white}" ${K}/>
+      <path d="M -60 -50 L 140 -260 L 220 -260 L 120 -50 Z M -60 40 L 120 230 L 200 230 L 100 40 Z" fill="${C.slateDk}" ${K}/><path d="M -480 -50 L -540 -200 L -460 -200 L -400 -60 Z" fill="${C.red}" ${K}/>
+      ${Array.from({ length: 9 }, (_, i) => `<circle cx="${-340 + i * 80}" cy="-10" r="14" fill="#9FB8C6" ${K3}/>`).join("")}</g>
+      ${[600, 1050, 1500].map((x) => `<path d="M ${x} 140 L ${x} 780" ${INK} stroke-width="8"/>`).join("")}
+      <rect x="2000" y="180" width="560" height="380" rx="12" fill="${C.ink}" ${K}/>${txt(2280, 230, "DEPARTURES", 36, C.gold, { font: "bold" })}
+      ${["HOME   14:05", "NYC    15:30", "LA     16:10", "MIAMI  17:45"].map((t, i) => txt(2050, 300 + i * 66, t, 32, C.white, { font: "mono", anchor: "start" })).join("")}
+      ${ground("#BDB7A8")}`;
+  },
 };
 export const placeNames = Object.keys(PLACES);
 
@@ -220,6 +243,8 @@ const MUSTACHE = `<path d="M 2 -262 Q -26 -270 -40 -250 Q -20 -254 2 -250 Q 26 -
 // role -> costume. Extra people (friends, neighbours, strangers) take a colour from FOLK.
 export const ROLES = {
   farmer: { hat: "straw", wear: "overalls" },
+  mechanic: { hat: "cap", wear: "overalls" },
+  scientist: { wear: "labcoat" },
   doctor: { hat: "mirror", wear: "labcoat" },
   nurse: { hat: "nurse", wear: "scrubs" },
   patient: { wear: "gown" },
@@ -312,5 +337,16 @@ export const P = {
   splash() { return [-60, -30, 0, 30, 60].map((a) => `<path d="M 0 0 Q ${a * 2} -120 ${a * 4} -60" fill="none" stroke="#9FB8C6" stroke-width="12" stroke-linecap="round"/>`).join(""); },
   calendarPage(top = "NOV", big = "27", col = C.red, sub = "") { return `<rect x="-150" y="-200" width="300" height="300" rx="14" fill="${C.white}" ${K}/><rect x="-150" y="-200" width="300" height="80" rx="14" fill="${col}" ${K}/>${txt(0, -158, top, 40, C.white, { font: "bold" })}${txt(0, -10, big, big.length > 3 ? 46 : 120, C.ink, { font: "bold" })}${sub ? txt(0, 66, sub, 30, col, { font: "bold" }) : ""}`; },
   binoculars() { return `<circle cx="-34" cy="0" r="30" fill="${C.ink}"/><circle cx="34" cy="0" r="30" fill="${C.ink}"/><circle cx="-34" cy="0" r="16" fill="#BFD9E6"/><circle cx="34" cy="0" r="16" fill="#BFD9E6"/><rect x="-12" y="-14" width="24" height="20" fill="${C.ink}"/>`; },
+  dog() { return `<ellipse cx="0" cy="-70" rx="90" ry="50" fill="${C.wood}" ${K}/><circle cx="90" cy="-120" r="44" fill="${C.wood}" ${K}/><path d="M 70 -150 Q 50 -190 80 -170 Z M 110 -160 Q 140 -190 126 -150 Z" fill="${C.woodDk}" ${K3}/><circle cx="104" cy="-126" r="6" fill="${C.ink}"/><circle cx="130" cy="-110" r="8" fill="${C.ink}"/>
+    <path d="M -60 -30 L -60 0 M -20 -30 L -20 0 M 30 -30 L 30 0 M 60 -30 L 60 0" ${INK} stroke-width="12"/><path d="M -90 -80 Q -130 -110 -120 -140" fill="none" ${INK} stroke-width="10"/>`; },
+  xmasTree() { return `<rect x="-24" y="-60" width="48" height="60" fill="${C.woodDk}" ${K3}/>${[[-170, -60, -300], [-140, -220, -420], [-100, -360, -520]].map(([w, b, t]) => `<path d="M ${w} ${b} L 0 ${t} L ${-w} ${b} Z" fill="${C.oliveDk}" ${K}/>`).join("")}${[[-60, -120, C.red], [70, -160, C.gold], [-40, -290, C.slate], [50, -330, C.red], [0, -440, C.gold]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="16" fill="${c}" ${K3}/>`).join("")}<path d="M 0 -560 l 14 30 l 32 4 l -24 22 l 6 32 l -28 -16 l -28 16 l 6 -32 l -24 -22 l 32 -4 Z" fill="${C.gold}" ${K3}/>`; },
+  gift(col = C.red) { return `<rect x="-60" y="-100" width="120" height="100" fill="${col}" ${K}/><rect x="-70" y="-120" width="140" height="30" fill="${col}" ${K3}/><path d="M 0 -120 L 0 0" stroke="${C.gold}" stroke-width="14"/><path d="M 0 -120 q -40 -40 -50 -10 q 20 10 50 10 q 40 -40 50 -10 q -20 10 -50 10" fill="none" ${INK} stroke-width="6"/>`; },
+  tablet(lines = []) { const h = 140 + lines.length * 70; return `<path d="M -260 0 L -260 ${-h + 80} Q -260 ${-h} -180 ${-h} L 180 ${-h} Q 260 ${-h} 260 ${-h + 80} L 260 0 Z" fill="#C9C3B6" ${K}/>${lines.map((l, i) => txt(0, -h + 110 + i * 70, l, 52, C.ink, { font: "bold" })).join("")}`; },
+  stairs(labels = ["$1,000", "1 MONTH", "3–6 MONTHS"], w = 420, h = 160) { return labels.map((l, i) => `<rect x="${i * w}" y="${-(i + 1) * h}" width="${w}" height="${(i + 1) * h}" fill="${[C.olive, C.mustard, C.terra][i]}" ${K}/>${txt(i * w + w / 2, -(i + 1) * h + 60, l, 50, C.ink, { font: "bold" })}`).join(""); },
+  bankFront(name = "BANK", col = C.oliveDk) { return `<path d="M -260 -460 L 0 -560 L 260 -460 Z" fill="${C.white}" ${K}/><rect x="-260" y="-460" width="520" height="70" fill="${col}" ${K}/>${txt(0, -424, name, 40, C.white, { font: "bold" })}${[-200, -80, 40, 160].map((x) => `<rect x="${x}" y="-390" width="40" height="350" fill="${C.white}" ${K3}/>`).join("")}<rect x="-280" y="-40" width="560" height="40" fill="${C.paper2}" ${K3}/>`; },
+  movingVan() { return `<ellipse cx="0" cy="0" rx="280" ry="16" fill="${C.ink}" opacity="0.12"/><rect x="-280" y="-320" width="380" height="280" fill="${C.white}" ${K}/><path d="M 100 -40 L 100 -220 L 200 -220 L 270 -130 L 270 -40 Z" fill="${C.mustard}" ${K}/>${txt(-90, -180, "MOVING", 44, C.terra, { font: "bold" })}<circle cx="-170" cy="-40" r="40" fill="${C.ink}"/><circle cx="170" cy="-40" r="40" fill="${C.ink}"/>`; },
+  box(label = "") { return `<rect x="-90" y="-130" width="180" height="130" fill="#D9B07A" ${K}/><path d="M -90 -130 L -60 -160 L 60 -160 L 90 -130" fill="#C99C66" ${K3}/>${label ? txt(0, -64, label, 30, C.ink, { font: "bold" }) : ""}`; },
+  finishLine(label = "GOAL") { return `<path d="M -200 0 L -200 -420 M 200 0 L 200 -420" ${INK} stroke-width="12"/><rect x="-200" y="-420" width="400" height="90" fill="${C.white}" ${K}/>${Array.from({ length: 10 }, (_, i) => `<rect x="${-200 + i * 40}" y="${-420 + (i % 2) * 45}" width="40" height="45" fill="${C.ink}"/>`).join("")}${txt(0, -470, label, 50, C.ink, { font: "bold" })}`; },
+  zzz() { return txt(0, 0, "z", 40, C.ink, { font: "bold" }) + txt(30, -40, "z", 54, C.ink, { font: "bold" }) + txt(70, -90, "Z", 70, C.ink, { font: "bold" }); },
   thoughtCompare(left = "", right = "") { return `<circle cx="-40" cy="20" r="14" fill="${C.white}" ${K3}/><circle cx="-80" cy="-20" r="20" fill="${C.white}" ${K3}/><ellipse cx="-280" cy="-160" rx="260" ry="140" fill="${C.white}" ${K}/><g transform="translate(-380 -100)">${left}</g><g transform="translate(-180 -100)">${right}</g>`; },
 };
