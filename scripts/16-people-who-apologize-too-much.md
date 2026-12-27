@@ -53,24 +53,49 @@ and mid-roll ads are possible.
 Numbers are written the way they are spoken, so `scripts/16-apologize-voiceover.txt` can be pasted straight into
 ElevenLabs. The reading guide is `scripts/16-apologize-voice-direction.md`.
 
-## Performance and art direction (STYLE.md: silent host, gestures and faces only)
+## Storyboard: show the story literally (STYLE.md, Dec 2026)
 
-The host stick figure never moves its mouth with the voice. It acts out each line with gestures and posture, and
-uses faces only for emotional moments (a smile, surprise, a wince). Story figures act out the studies, and every
-chapter happens somewhere.
+- **The host is silent:** no lip-sync, gestures and faces only. He steps aside while the story plays and comes back
+  for the "you" lines, the rules and the questions.
+- **Every person is a dressed character** (a costume or prop on our stick figures).
+- **Every place is the set,** and it changes with the story, mid-scene when needed.
+- **Every action is acted out.** Cards and icons are support only.
 
-| Section | Environment | Host and story beats (story-title cards, no names or years) |
+| Narration | Set | What we see |
 | --- | --- | --- |
-| Hook | street, then a café | A passer-by bumps the host, and the *host* bows `sorry`. Then the waiter with the wrong plate (`sorry`), a raised hand (`sorry`), and the host bumping a chair and bowing to it (`embarrassed`). Then the promise (`present`): a speech bubble "sorry", a phone, and a heart with a plaster. |
-| Who says it most | study | A card, "The sorry diary". Two figures with diaries; tally marks. A "where's your line?" bar: one figure's line set low, the other's high. |
-| The rain | train station | Rain lines, a station sign. A young figure approaches strangers: "Can I borrow your phone?" "9 in 100". Then "I'm so sorry about the rain." and "almost half". A small "I see you" heart. |
-| Calming anger | office desk | A card, "The careless mistake". An assistant spills papers on a figure's work; the apology cools a red anger cloud. The queue-cutter turns: "Oh, sorry!" |
-| Refusing | living room | A card, "The refusal study". A figure with arms crossed (`armsCrossed`) stands taller; then a thin crack runs between two figures. |
-| What works | study | A card, "The six-part apology". Six cards appear; "I got that wrong" glows red at the top, "Can you forgive me?" fades at the bottom. The forgotten-birthday example: a cake, a weak bubble against a strong bubble. Then "But it wasn't over yet." |
-| Timing | café | Two figures talking; the host waits and listens (`ear`), then apologizes; a calm wave. Then the rushed version: a "sorry!" cutting across a speech bubble. |
-| Sorry to yourself | bedroom at night | The host lies awake replaying a mistake (thought cloud). A kind note to self; the figure gets up lighter. |
-| Rules | living room | Count on fingers (`count`). "sorry" → "excuse me"; "Sorry I'm late" → "Thank you for waiting"; a fix-it wrench; listening first; a heart for yourself. |
-| Twist and ending | café (callback) | The host walks past the chair, bumps it, and smiles without saying anything. The end card asks the question. |
+| "Someone bumps into you in the street… you're the one who says sorry" | city pavement | A man staring at his phone (headphones) bumps the host; the *host* bows. |
+| "…sorry when someone else steps on your foot" | pavement | A woman steps on the host's foot; the host winces, then bows. |
+| "…sorry to the waiter when your food is wrong" | café | A waiter (apron, tray) sets down the wrong plate (a fish instead of a burger); the host apologizes to him. |
+| "…sorry before you ask a question" | café | The host raises a hand timidly at the counter: a small "sorry…" bubble. |
+| "…you said sorry to a chair" | café | The host bumps a chair and bows to it (`embarrassed`). |
+| The promise | café | The host faces the viewer: a "sorry" bubble, a phone, a heart with a plaster. |
+| "A pair of researchers… a diary for twelve days" | two homes at night (split screen) | A woman and a man at lamp-lit desks writing in diaries; a wall calendar flips through 12 days. |
+| "Small things counted… bumping, running late, interrupting" | split screen | Tiny vignettes appear in each diary page: a bump, a clock, a talking bubble cut off. |
+| "Women reported apologizing more… men just as often for what they thought was wrong" | split screen | Tally marks: more on her side; then each diary shows a "line" bar set at a different height. |
+| "Picture a busy train station on a rainy day" | train station, rain | Rain lines, a departures board, commuters with umbrellas. |
+| "A young man… asks to borrow their phone… nine out of a hundred" | station | A young man (backpack) approaches commuter after commuter; most shake their heads and walk on. |
+| "I'm so sorry about the rain." | station | He gestures up at the rain, sheepish; then commuter after commuter holds out a phone. Half the crowd is offering phones. |
+| "Five words. Five times the trust." | station | Freeze on the crowd holding out phones; a small "9 → 47 in 100" tag. |
+| "A research assistant made a careless mistake" | university lab | An assistant (lab coat, clipboard) knocks coffee across a participant's test paper; the participant's red anger cloud grows. |
+| "Some got an apology" | lab | The assistant bows and hands a fresh sheet; the cloud shrinks to nothing. |
+| "Someone cut in front of you in a queue… 'Oh, sorry'" | supermarket checkout | A shopper with a basket cuts in, turns: "Oh, sorry!"; the host's frown melts. |
+| "People who almost never apologize… lose a friendship" | park bench | Two friends; one crosses his arms and stands taller (`armsCrossed`); the bench slowly stretches apart and a crack runs between them. |
+| "They broke a good apology into six parts" | the host's study | Six cards appear around the host; "I got that wrong" glows red at the top, "Can you forgive me?" fades at the bottom. |
+| "Imagine you forgot a friend's birthday" | friend's flat, then a restaurant | A party table with balloons and an empty chair. The weak "so busy" apology lands flat (the friend turns away); the strong one cuts to the two of them laughing at a restaurant. |
+| "But it wasn't over yet." | empty stage | The host alone. |
+| "When you apologize matters… listening first" | café | Two friends at a table; the host-friend listens (`ear`, nodding) while the other talks; then the apology; a calm wave. |
+| "…apologizes while you're still explaining" | café | The rushed version: a big "SORRY!" bubble cuts across the other person's speech bubble. |
+| "Replay a mistake at night" | bedroom at night | The host awake in bed; the mistake replays in a thought bubble; he writes himself a kind note, then sleeps. |
+| Five rules | the host's living room | `count` on fingers: "sorry" swaps to "excuse me"; "Sorry I'm late" swaps to "Thank you for waiting" at a café door; a wrench for "fix it"; an ear for "listen first"; a heart for yourself. |
+| "…bump into a chair… say nothing at all" | café (callback) | The host bumps the same chair, pauses, and smiles without bowing. |
+| End card | café | The question and "which habit next?". |
+
+**New characters and props to draw:** a waiter (apron, tray), commuters (umbrellas, briefcase), a young man with a
+backpack, a lab assistant (coat, clipboard), a shopper (basket), friends, plates (burger, fish), a birthday table
+with balloons, a diary, a departures board.
+
+**New sets to draw:** a city pavement, a café, a train station in the rain, a university lab, a supermarket
+checkout, a park bench, a friend's flat, a restaurant, a bedroom at night.
 
 ## Thumbnails (locked style)
 

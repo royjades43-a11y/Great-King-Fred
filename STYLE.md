@@ -94,9 +94,21 @@ The layout follows big psychology channels like KnowSense, but in our own brand.
   - **Faces only when the moment calls for it:** a smile, a grin, surprise (`o`), worry (`frown`, `tight`). The
     rest of the time the face is neutral or a soft smile.
   - It reacts to the story figures, then turns back to the viewer.
-- **Story figures act out the studies and moments.** No floating icons where a person could act it instead.
+- **Show the story literally (owner's rule, Dec 2026).** The animation plays out what the voice says, beat by beat,
+  in our sage-and-ink style.
+  - **Every person mentioned appears as a character dressed for the role,** using costumes and props on our stick
+    figures: a farmer's straw hat and pitchfork, a doctor's coat and stethoscope, a waiter's apron and tray, a
+    student's backpack, a researcher's clipboard.
+  - **Every place mentioned becomes the set,** and the background changes with the story, mid-scene if needed:
+    street, café, hospital, train station, classroom, office, park, home at night.
+  - **Every action is acted out:** "he asked to borrow a phone" shows the walk-up, the outstretched hand and the
+    phone changing hands.
+  - **Results are shown by people:** half the crowd holds out their phones. A number can sit small beside the action;
+    the picture tells it.
+  - **The host steps aside** during story beats, then returns for the "you" lines, the rules and the questions.
+  - **Icons and text cards are support only,** used when there's nothing physical to show.
 - **Every chapter happens somewhere:** a soft, muted line-drawn environment (playroom, kitchen, study, court,
-  stage…).
+  stage, station, hospital…), and it changes whenever the story moves.
 - **Calm and warm, nothing dramatic.** Emotion comes from posture and expression, not big motion.
 - **Callbacks:** the opening image returns at the end.
 
