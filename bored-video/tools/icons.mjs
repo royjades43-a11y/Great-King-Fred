@@ -203,6 +203,7 @@ const ICONS = {
   bgPlainRoom: `${FLOOR}${G("M-20 128 L220 128", 3)}${G("M178 62 L200 62 L200 137.5 M178 62 L178 137.5 M182 100 L184 100", 5)}${G("M20 70 L40 70 L40 84 L20 84 Z", 3)}`,
   shockbox: `${P("M40 90 L160 90 L160 170 L40 170 Z")}${P("M70 130 m-18 0 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0")}${P("M70 130 L80 116", "s acc-s")}<circle class="alm-f" cx="128" cy="118" r="10"/>${P("M110 150 L146 150", "s thin")}${P("M40 150 Q10 150 10 186", "s thin")}`,
   roomframe: `${P("M10 14 L190 14 L190 186 L10 186 Z", "s thin")}`,
+  whiteboard: `${P("M14 30 L186 30 L186 140 L14 140 Z")}${P("M40 160 L60 140 M160 160 L140 140", "s thin")}${P("M30 150 L170 150", "s thin")}`,
 };
 
 export function iconSvg(name, pid = "", labels = ["YOU", "THEM"]) {
